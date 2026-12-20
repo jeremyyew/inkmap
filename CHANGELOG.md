@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.128 (2026-12-20)
+- Key light is 10 percent brighter again, for both normal and holo view.
+
 ## v0.127 (2026-12-20)
 - Skin is matte: less specular shine on the body in normal and holo view.
 
