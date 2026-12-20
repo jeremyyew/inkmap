@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.153 (2026-12-20)
+- Body grid, Geometric: lines are dashed, so the rings, meridians and vertical lines break into short segments.
+
 ## v0.152 (2026-12-20)
 - Body grid, Geometric: thinner and denser lines overall, with extra horizontal and vertical lines on the arms and legs, so it reads more like a spider-web suit.
 
