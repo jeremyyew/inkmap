@@ -13,6 +13,10 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.123 (2026-12-20)
+- Body shoulders are narrower, about 6 percent less width at the shoulder line.
+- Holo view: the body is neutral grey instead of warm tan, so it reads as see-through glass and the lines and tattoos keep their own colours.
+
 ## v0.122 (2026-12-20)
 - Chest topo lines are about 20 percent sparser again, so the chest reads less dense than the rest of the body.
 
