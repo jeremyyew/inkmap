@@ -74,4 +74,5 @@ _Add a brief overview of your project architecture_
 
 ## Conventions & Patterns
 
-_Add your project-specific conventions here_
+- **Changelog:** every push that changes the app adds or updates an entry in `CHANGELOG.md` in the same push (version, date, short bullets). Never put personal data in it: no tattoo records, images, artist or studio names, or placements.
+- **Personal data:** stays in the user's browser (IndexedDB) and JSON exports, never in this repo or its history.
