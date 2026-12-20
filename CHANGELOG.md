@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.132 (2026-12-20)
+- UI panels, header, tour bar and body wheel are 30 percent more transparent again (background tints cut to 70 percent of the previous values). Text and borders are unchanged.
+
 ## v0.131 (2026-12-20)
 - Body wheel: the translucent band behind it is removed (no blur, no tint), and it fades to fully transparent when the wheel is idle.
 
