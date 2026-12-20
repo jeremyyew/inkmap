@@ -3,6 +3,10 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.146 (2026-12-20)
+- Grouped tattoos highlight together: the first tap (and hover on desktop) lights up every piece in the group.
+- Touch: the second tap on a grouped tattoo opens the group view instead of a single piece.
+
 ## v0.145 (2026-12-20)
 - Tattoo edit: up, down, left and right nudge buttons in the edit panel move the selected tattoo along the body in small steps. Hold to repeat. Step size scales with the tattoo's on-screen size.
 - Tattoo edit: the edited tattoo keeps a highlight, a little weaker than the list highlight, while it is being moved or resized.
