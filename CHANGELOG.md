@@ -3,7 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
-## Unreleased
+## v0.107 (2026-12-20)
+- Mobile layout fix: added the viewport meta tag and doctype, so phones get the phone layout instead of a zoomed-out desktop page. The page only adapted inside claude.ai, which supplied these itself.
+- Subtitle hidden on screens 480px wide or less so the version badge fits.
 - GitHub Pages deploy workflow: publishes only the app files (index.html, Babylon scripts, body meshes, LICENSE).
 
 ## v0.106 (2026-12-20)
