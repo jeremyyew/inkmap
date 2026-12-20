@@ -3,9 +3,12 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
-## v0.136 (2026-12-20)
+## v0.139 (2026-12-20)
 - Female top: slightly looser (about 3%), so it drapes just off the skin, with a thin inner layer for thickness.
 - Neckline and strap edges cleaned up on the female top.
+
+## v0.138 (2026-12-20)
+- Touch tap highlight stays on: the first tap on a tattoo now shows the pulsing glow and outline with the "tap to focus" label. A phone was clearing the highlight right after the tap.
 
 ## v0.113 (2026-12-20)
 - Camera framing fits what it shows: tattoos and groups are framed from their real size and spread against the visible area (free of panels), with margin, in tour mode and when selecting a group or piece. Fixes groups spread across the body being cut off, mostly on phones.
@@ -16,6 +19,14 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
+
+## v0.137 (2026-12-20)
+- Tattoo names on the overlay labels use the inkmap gothic font (Pirata One), as the tour titles do.
+- Tattoo tour title and names are 20 percent larger.
+
+## v0.136 (2026-12-20)
+- Touch: the first tap on a tattoo highlights it with a pulsing glow and a "tap to focus" label. A second tap on the same tattoo focuses on it. Tapping elsewhere ends the highlight.
+- Small tattoos are easier to pick when zoomed out: taps and clicks look around the pointer (a 16px touch area, 7px for mouse).
 
 ## v0.135 (2026-12-20)
 - Tattoo edit mode: a two-finger pinch resizes and rotates the tattoo only when the touch started on the tattoo. Otherwise the pinch zooms and rotates the camera. A one-finger drag still moves the tattoo only when it starts on it.
