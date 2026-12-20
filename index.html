@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v0.128 -->
+<!-- v0.129 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inkmap.io</title>
@@ -326,7 +326,7 @@ aside:not(.tourmode) .tabs button{border-color:var(--red)!important;color:var(--
 .wheel,.track,.bottom.m-tour .wheel,.bottom.m-wheel .wheel{box-shadow:none!important}
 .bottom .wrow,.bottom .tour>div:not(.tcount){position:relative}
 .bottom .wrow::after,.bottom .tour>div:not(.tcount)::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:0 -8px 10px -8px rgba(0,0,0,.32),0 8px 10px -8px rgba(0,0,0,.32);z-index:0}
-.tcount{right:auto!important;left:15%!important}
+.tcount{right:auto!important;left:calc(12px + env(safe-area-inset-left,0px))!important}
 @media(max-width:760px){aside.tourmode{left:44%!important}}
 aside.tourmode{display:none!important}
 #editbtn{height:30px;box-sizing:border-box;padding:0 12px}
@@ -383,7 +383,7 @@ header #refresh{margin-left:auto;margin-right:calc(12px - max(3vw,16px))}
 #wrow .wheel{position:relative;z-index:1}
 header #refresh{margin:0}#refresh.chipbtn{height:30px;width:34px;padding:0!important;font-size:19px!important;line-height:1;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 #recenter,.tcount{height:30px!important;min-height:30px;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;font:500 11px var(--mono)!important;padding:0 10px!important;line-height:1;margin:0!important}
-#recenter{width:34px;padding:0!important}
+#recenter{width:34px;padding:0!important;margin-right:calc(12px + env(safe-area-inset-right,0px))!important}
 .tcount{transform:translateY(24px)!important}
 
 /* v0.106 blended boxes */
@@ -428,7 +428,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 @media(max-width:480px){header .sub{display:none}}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.128</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.129</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See-through body: topo lines plus every tattoo, front and back">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
