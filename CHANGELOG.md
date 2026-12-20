@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.134 (2026-12-20)
+- Body wheel and tattoo tour fades run the full length of their bars, so they reach the edges with no flat section.
+
 ## v0.133 (2026-12-20)
 - Body wheel: only the selected body part word is touchable and scrollable. The rest of the bar passes touches and drags through to the 3D view, so that space rotates the body.
 
