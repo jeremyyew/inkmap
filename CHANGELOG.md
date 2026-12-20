@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.109 (2026-12-20)
+- Tank top is now plain black (same black as the briefs).
+
 ## v0.108 (2026-12-20)
 - Tank top is now plain: one solid colour, no hem trim or shading marks.
 
