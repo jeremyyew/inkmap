@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.168 (2026-12-20)
+- Male body: skin above the back strap line at the neck and shoulders is hidden in the render, so it no longer shows through the tank. Skin mesh and tattoo placement are unchanged.
+
 ## v0.167 (2026-12-20)
 - Tattoo detail overlay: background about 30 points more opaque, and the connector line, dot and card outline use the accent red.
 
