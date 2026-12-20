@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.149 (2026-12-20)
+- Settings: new "Body grid" dropdown. Topo (the default, unchanged) keeps the current topo lines. Geometric draws an even mesh-style grid over the body: evenly spaced rings around the body plus vertical meridian lines. The choice is remembered on this device.
+
 ## v0.148 (2026-12-20)
 - Settings panel fits the phone screen: it is capped to the screen width, its rows wrap, and the Grid, Top, Bottom and other toggles are smaller.
 - Settings and refresh buttons in the header are the same size and spaced like the other header buttons.
