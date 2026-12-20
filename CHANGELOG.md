@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.152 (2026-12-20)
+- Body grid, Geometric: thinner and denser lines overall, with extra horizontal and vertical lines on the arms and legs, so it reads more like a spider-web suit.
+
 ## v0.151 (2026-12-20)
 - Touch tap highlight: the first tap always shows a glow in the tattoo's own shape straight away, then swaps to the finer outline once the tattoo image is ready. Fixes the highlight not showing on the first tap.
 - Add ?debug to the address to show a small line on screen with what the last touch tap detected.
