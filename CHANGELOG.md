@@ -3,6 +3,11 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.147 (2026-12-20)
+- Tattoo highlight follows the tattoo's own outline: the tap and hover highlight is a glow and thin outline shaped like the tattoo, not a filled red box. Grouped pieces highlight together with the same shape.
+- The highlight pulses while a tap is held on a tattoo on touch.
+- Edit mode: the edited tattoo keeps the same outline highlight, a little weaker than the list highlight, instead of a filled box.
+
 ## v0.146 (2026-12-20)
 - Grouped tattoos highlight together: the first tap (and hover on desktop) lights up every piece in the group.
 - Touch: the second tap on a grouped tattoo opens the group view instead of a single piece.
