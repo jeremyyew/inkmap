@@ -13,6 +13,14 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.137 (2026-12-20)
+- Tattoo names on the overlay labels use the inkmap gothic font (Pirata One), as the tour titles do.
+- Tattoo tour title and names are 20 percent larger.
+
+## v0.136 (2026-12-20)
+- Touch: the first tap on a tattoo highlights it with a pulsing glow and a "tap to focus" label. A second tap on the same tattoo focuses on it. Tapping elsewhere ends the highlight.
+- Small tattoos are easier to pick when zoomed out: taps and clicks look around the pointer (a 16px touch area, 7px for mouse).
+
 ## v0.135 (2026-12-20)
 - Tattoo edit mode: a two-finger pinch resizes and rotates the tattoo only when the touch started on the tattoo. Otherwise the pinch zooms and rotates the camera. A one-finger drag still moves the tattoo only when it starts on it.
 
