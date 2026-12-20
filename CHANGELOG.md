@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.170 (2026-12-20)
+- Reverts the v0.168 neck change. The skin above the back strap line is drawn again; that change cut the wrong faces.
+
 ## v0.169 (2026-12-20)
 - Tattoo first tap: the tattoo itself gets a pulsing red highlight, shown with the "tap to focus" hint.
 
