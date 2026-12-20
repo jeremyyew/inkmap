@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.124 (2026-12-20)
+- Body part bar: when it fades out, its background and glow go fully transparent, so only the selected body part label stays visible and nothing blocks the view.
+
 ## v0.123 (2026-12-20)
 - Body shoulders are narrower, about 6 percent less width at the shoulder line.
 - Holo view: the body is neutral grey instead of warm tan, so it reads as see-through glass and the lines and tattoos keep their own colours.
