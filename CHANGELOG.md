@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.141 (2026-12-20)
+- High-tech overlay: only the tattoo name uses the gothic font. Artist, studio and other details are back in the normal font.
+
 ## v0.140 (2026-12-20)
 - Tattoo decals and their red edit outline no longer cut off at the boundary between body segments (upper arm, forearm, thigh, shin, ribs, back of calf). The projection reaches around curved limbs, and faces turned away from the tattoo are dropped, so the piece and its outline stay whole on either side of the seam.
 
