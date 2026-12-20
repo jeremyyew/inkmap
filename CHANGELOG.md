@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.160 (2026-12-20)
+- Body mesh, Geometric: dash spacing and dash length now match the topo lines.
+
 ## v0.159 (2026-12-20)
 - Body mesh (was Body grid): Geometric lines are thinner and less dark.
 - Clothes: the "Grid" toggle is removed. The body lines are controlled by Body mesh only (Topo, Geometric, None).
