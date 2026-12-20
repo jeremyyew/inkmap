@@ -619,11 +619,23 @@ function rebuild(){
     if(!vis(t))continue;
     const h=hitFromRay(t.ray);if(!h)continue;
     const {tex,aspect}=texFor(t),w=(t.w||8)/100,hh=w*aspect;
-    for(const me of meshes){const d=BABYLON.MeshBuilder.CreateDecal('dc',me,{position:h.p,normal:h.n,size:new V3(w,hh,Math.max(.02,Math.min(.08,Math.min(w,hh)*.4))),angle:(t.rot||0)*Math.PI/180+ROT0});
+    for(const me of meshes){const d=mkDecal('dc',me,h,w,hh,(t.rot||0)*Math.PI/180+ROT0);
       d.material=matFor(t,tex);d.metadata={id:t.id};if(t.id===sel&&tab==='tour'){const g=glowTexFor(t);if(g)d.metadata.glowTex=g}if(t.id===sel){selHit=h}decals.set(t.id+'_'+decals.size,d)}
     if(t.id===sel&&tab==='list'&&!editing){if(!addHalo(t,h,w,hh)){for(const [k,d] of decals)if(d.metadata?.id===t.id&&!d.metadata.halo)hl.addMesh(d,new BABYLON.Color3(.55,.08,.05))}}
   }}
 const ROT0=0;let dseq=0;
+// Decal projection box is deep enough to wrap curved limbs; then drop faces turned away from the
+// projection and any patch not connected to the one under the tattoo (far side of a limb, torso behind an arm).
+function mkDecal(nm,me,h,w,hh,ang){const d=BABYLON.MeshBuilder.CreateDecal(nm,me,{position:h.p,normal:h.n,size:new V3(w,hh,Math.min(.4,Math.max(w,hh)*1.2)),angle:ang});trimDecal(d,h.n);return d}
+function trimDecal(d,n){const P=d.getVerticesData(BABYLON.VertexBuffer.PositionKind),N=d.getVerticesData(BABYLON.VertexBuffer.NormalKind),I=d.getIndices();if(!P||!N||!I||!I.length)return;
+  const ln=V3.TransformNormal(n,d.computeWorldMatrix(true).clone().invert()).normalize(),nt=I.length/3,ok=new Uint8Array(nt),key=i=>Math.round(P[3*i]*4e3)+','+Math.round(P[3*i+1]*4e3)+','+Math.round(P[3*i+2]*4e3),by=new Map();let seed=-1,best=1e9;
+  for(let t=0;t<nt;t++){let x=0,y=0,z=0,cx=0,cy=0,cz=0;for(let k=0;k<3;k++){const v=I[3*t+k];x+=N[3*v];y+=N[3*v+1];z+=N[3*v+2];cx+=P[3*v];cy+=P[3*v+1];cz+=P[3*v+2]}
+    const l=Math.hypot(x,y,z)||1;if((x*ln.x+y*ln.y+z*ln.z)/l<.1)continue;ok[t]=1;const dd=cx*cx+cy*cy+cz*cz;if(dd<best){best=dd;seed=t}
+    for(let k=0;k<3;k++){const q=key(I[3*t+k]);let a=by.get(q);if(!a)by.set(q,a=[]);a.push(t)}}
+  if(seed<0){d.setIndices([]);return}
+  const seen=new Uint8Array(nt),st=[seed],out=[];seen[seed]=1;
+  while(st.length){const t=st.pop();out.push(I[3*t],I[3*t+1],I[3*t+2]);for(let k=0;k<3;k++)for(const u of by.get(key(I[3*t+k])))if(!seen[u]){seen[u]=1;st.push(u)}}
+  if(out.length<I.length)d.setIndices(out)}
 const haloTex=new Map(),haloMat=new Map();
 function haloFor(t,w,hh){const u=imgUrl(t);if(!u)return null;const pad=.02,th=.007,key=u+'|'+Math.round(w*1000);if(haloMat.has(key))return haloMat.get(key);haloMat.set(key,null);
   const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const ws=w+2*(pad+th),S=640,W=S,Hh=Math.round(S*(hh+2*(pad+th))/ws),px=S/ws,iw=w*px,ih=hh*px,ox=(W-iw)/2,oy=(Hh-ih)/2;
@@ -632,11 +644,11 @@ function haloFor(t,w,hh){const u=imgUrl(t);if(!u)return null;const pad=.02,th=.0
     x.clearRect(0,0,W,Hh);x.drawImage(big,0,0);x.globalCompositeOperation='destination-out';x.drawImage(small,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#e3120b';x.fillRect(0,0,W,Hh);tx.update();
     const m=new BABYLON.StandardMaterial('hm',scene);m.diffuseTexture=tx;m.useAlphaFromDiffuseTexture=true;m.emissiveColor=new BABYLON.Color3(.89,.07,.04);m.diffuseColor=BABYLON.Color3.Black();m.specularColor=BABYLON.Color3.Black();m.disableLighting=true;m.backFaceCulling=false;m.zOffset=-4;m.metadata={ws};haloMat.set(key,m);if(!editing)rebuild()};im.src=u;return null}
 function addHalo(t,h,w,hh){if(editing)return false;const m=haloFor(t,w,hh);if(!m)return !!imgUrl(t)?true:false;const ws=m.metadata.ws,hs=hh+2*.027;
-  for(const me of meshes){const d=BABYLON.MeshBuilder.CreateDecal('dh',me,{position:h.p,normal:h.n,size:new V3(ws,hs,Math.max(.02,Math.min(.08,Math.min(w,hh)*.4))),angle:(t.rot||0)*Math.PI/180+ROT0});if(!d.getTotalVertices()){d.dispose();continue}d.material=m;d.metadata={id:t.id,halo:1};d.isPickable=false;decals.set(t.id+'_h'+(++dseq),d)}return true}
+  for(const me of meshes){const d=mkDecal('dh',me,h,ws,hs,(t.rot||0)*Math.PI/180+ROT0);if(!d.getTotalIndices()){d.dispose();continue}d.material=m;d.metadata={id:t.id,halo:1};d.isPickable=false;decals.set(t.id+'_h'+(++dseq),d)}return true}
 
 function rebuildOne(t){if(!t)return;const h=hitFromRay(t.ray);if(!h)return;const {tex,aspect}=texFor(t),w=(t.w||8)/100,hh=w*aspect,made=[];
-  for(const me of meshes){const d=BABYLON.MeshBuilder.CreateDecal('dc',me,{position:h.p,normal:h.n,size:new V3(w,hh,Math.max(.02,Math.min(.08,Math.min(w,hh)*.4))),angle:(t.rot||0)*Math.PI/180+ROT0});
-    if(!d.getTotalVertices()){d.dispose();continue}d.material=matFor(t,tex);d.metadata={id:t.id};made.push(d)}
+  for(const me of meshes){const d=mkDecal('dc',me,h,w,hh,(t.rot||0)*Math.PI/180+ROT0);
+    if(!d.getTotalIndices()){d.dispose();continue}d.material=matFor(t,tex);d.metadata={id:t.id};made.push(d)}
   if(!made.length)return;for(const [k,d] of [...decals.entries()])if(d.metadata?.id===t.id){hl.removeMesh(d);hov.removeMesh(d);d.dispose();decals.delete(k)}
   made.forEach(d=>decals.set(t.id+'_e'+(++dseq),d));if(t.id===sel)selHit=h}
 
