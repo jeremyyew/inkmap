@@ -3,6 +3,12 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.145 (2026-12-20)
+- Tattoo edit: up, down, left and right nudge buttons in the edit panel move the selected tattoo along the body in small steps. Hold to repeat. Step size scales with the tattoo's on-screen size.
+- Tattoo edit: the edited tattoo keeps a highlight, a little weaker than the list highlight, while it is being moved or resized.
+- Grouped tour view: tapping an individual piece on the body focuses that piece (and switches to its card if needed), instead of doing nothing.
+- High-tech overlay: artist, studio, date and other details use the mono font again. Only the tattoo name stays gothic. Tattoo notes are italic.
+
 ## v0.142 (2026-12-20)
 - High-tech overlay: artist, studio, date and other details use the mono font again, as before v0.137. Only the tattoo name stays gothic.
 - Overlay notes are italic.

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v0.142 -->
+<!-- v0.145 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inkmap.io</title>
@@ -412,7 +412,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 .bottom .tour>div:not(.tcount)::after{left:-46px!important;right:-46px!important;top:-46px!important;bottom:-80px!important;border:20px solid transparent!important;background-clip:padding-box!important;box-sizing:border-box;-webkit-mask-origin:padding-box;-webkit-mask-clip:padding-box;mask-origin:padding-box;mask-clip:padding-box}
 #track,#track *,#wheel,#wheel *,#wrow *{touch-action:none!important}
 #track,#wheel{overscroll-behavior:contain;-webkit-overflow-scrolling:auto}
-#etools .btn.ghost{background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#etools .btn.ghost:hover{background:var(--ink)}#etools .btn.red{background:color-mix(in srgb,var(--red) 90%,transparent)}.etools .eval{background:color-mix(in srgb,var(--panel) 78%,transparent);padding:8px 6px}
+#etools .btn.ghost{background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#etools .btn.ghost:hover{background:var(--ink)}.nudge{display:inline-flex;gap:4px}.nudge .btn{touch-action:none;min-width:36px;padding:6px 0}#etools .btn.red{background:color-mix(in srgb,var(--red) 90%,transparent)}.etools .eval{background:color-mix(in srgb,var(--panel) 78%,transparent);padding:8px 6px}
 @media(min-width:761px){header{position:relative}header h1{position:static!important}h1 .ver{position:absolute!important;right:max(3vw,16px);bottom:8px;margin:0!important}}
 
 .bottom::before{content:'';position:absolute;left:0;right:0;top:-26px;bottom:-100vh;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 15%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26px);mask-image:linear-gradient(180deg,transparent,#000 26px)}
@@ -428,7 +428,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 @media(max-width:480px){header .sub{display:none}}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.142</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.145</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See-through body: topo lines plus every tattoo, front and back">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
@@ -448,7 +448,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
   <svg class="callout" id="callout" hidden><polyline id="cline" fill="none"/><circle id="cdot" r="2.5"/><g id="cmulti"></g></svg><div class="clabel" id="clabel" hidden></div>
   <div class="vmodal" id="vmodal" hidden role="dialog" aria-label="Manage versions"></div>
   <div class="fedit" id="fedit" hidden><button class="btn red" id="fedit-b">Edit placement</button></div>
-  <div class="etools" id="etools" hidden><div class="ehint">Drag to move · pinch or scroll to resize · twist or Shift+scroll to rotate</div><div class="erow"><button class="btn ghost" data-e="rl" aria-label="Rotate left 5 degrees">&#8634; 5°</button><span class="eval" id="rval"></span><button class="btn ghost" data-e="rr" aria-label="Rotate right 5 degrees">&#8635; 5°</button><button class="btn ghost" data-e="sm" aria-label="Smaller">&minus;</button><span class="eval" id="eval"></span><button class="btn ghost" data-e="lg" aria-label="Larger">+</button><button class="btn ghost" data-e="undo" aria-label="Undo">&#8630; Undo</button><button class="btn ghost" data-e="redo" aria-label="Redo">&#8631; Redo</button><button class="btn ghost" data-e="cancel" aria-label="Cancel and discard" title="Cancel and discard">&#10005;</button><button class="btn red" data-e="done">Save</button></div></div>
+  <div class="etools" id="etools" hidden><div class="ehint">Drag to move · pinch or scroll to resize · twist or Shift+scroll to rotate</div><div class="erow"><button class="btn ghost" data-e="rl" aria-label="Rotate left 5 degrees">&#8634; 5°</button><span class="eval" id="rval"></span><button class="btn ghost" data-e="rr" aria-label="Rotate right 5 degrees">&#8635; 5°</button><button class="btn ghost" data-e="sm" aria-label="Smaller">&minus;</button><span class="eval" id="eval"></span><button class="btn ghost" data-e="lg" aria-label="Larger">+</button><span class="nudge"><button class="btn ghost" data-n="up" aria-label="Nudge up">&uarr;</button><button class="btn ghost" data-n="left" aria-label="Nudge left">&larr;</button><button class="btn ghost" data-n="right" aria-label="Nudge right">&rarr;</button><button class="btn ghost" data-n="down" aria-label="Nudge down">&darr;</button></span><button class="btn ghost" data-e="undo" aria-label="Undo">&#8630; Undo</button><button class="btn ghost" data-e="redo" aria-label="Redo">&#8631; Redo</button><button class="btn ghost" data-e="cancel" aria-label="Cancel and discard" title="Cancel and discard">&#10005;</button><button class="btn red" data-e="done">Save</button></div></div>
   <div class="tip" id="tip" hidden></div><div class="hint" id="hint" hidden>Tap the body where it goes</div></div>
 <div class="ptr" id="ptr" hidden>Pull to refresh</div>
 <aside id="side">
@@ -517,7 +517,7 @@ skin.emissiveFresnelParameters=new BABYLON.FresnelParameters();skin.emissiveFres
 const fabric=hex=>{const m=new BABYLON.StandardMaterial('fab'+hex,scene);m.diffuseColor=BABYLON.Color3.FromHexString(hex);m.specularColor=new BABYLON.Color3(.04,.04,.04);m.backFaceCulling=false;m.twoSidedLighting=true;
   m.emissiveFresnelParameters=new BABYLON.FresnelParameters();m.emissiveFresnelParameters.leftColor=new BABYLON.Color3(.12,.12,.13);m.emissiveFresnelParameters.rightColor=new BABYLON.Color3(0,0,0);m.emissiveFresnelParameters.power=3;return m};
 const hl=new BABYLON.HighlightLayer('hl',scene,{blurHorizontalSize:.7,blurVerticalSize:.7});hl.innerGlow=false;const hov=new BABYLON.HighlightLayer('hov',scene,{blurHorizontalSize:.18,blurVerticalSize:.18,mainTextureRatio:.5});hov.innerGlow=false;let hovId=null;function setHover(id){if(hovId===id)return;for(const [k,d] of decals)if(hov.hasMesh(d))hov.removeMesh(d);hovId=id;if(id&&!editing)for(const [k,d] of decals)if(d.metadata?.id===id&&!d.metadata.halo)hov.addMesh(d,new BABYLON.Color3(.55,.08,.05))}
-let editing=null,selHit=null,orb=null,pieceView=null;
+let editing=null,selHit=null,orb=null,pieceView=null;const EDIT_HL=new BABYLON.Color3(.32,.06,.04);
 const glow=new BABYLON.GlowLayer('glow',scene,{blurKernelSize:32,mainTextureRatio:.5});glow.intensity=.4;
 glow.customEmissiveTextureSelector=m=>m.metadata?.glowTex||null;
 glow.customEmissiveColorSelector=(m,sm,mat,res)=>{if(m.metadata?.glowTex)res.set(1,.84,.64,1);else res.set(0,0,0,0)};
@@ -621,7 +621,7 @@ function rebuild(){
     const {tex,aspect}=texFor(t),w=(t.w||8)/100,hh=w*aspect;
     for(const me of meshes){const d=mkDecal('dc',me,h,w,hh,(t.rot||0)*Math.PI/180+ROT0);
       d.material=matFor(t,tex);d.metadata={id:t.id};if(t.id===sel&&tab==='tour'){const g=glowTexFor(t);if(g)d.metadata.glowTex=g}if(t.id===sel){selHit=h}decals.set(t.id+'_'+decals.size,d)}
-    if(t.id===sel&&tab==='list'&&!editing){if(!addHalo(t,h,w,hh)){for(const [k,d] of decals)if(d.metadata?.id===t.id&&!d.metadata.halo)hl.addMesh(d,new BABYLON.Color3(.55,.08,.05))}}
+    if(t.id===sel&&tab==='list'){if(editing){if(t.id===editing.id)for(const [k,d] of decals)if(d.metadata?.id===t.id)hl.addMesh(d,EDIT_HL)}else if(!addHalo(t,h,w,hh)){for(const [k,d] of decals)if(d.metadata?.id===t.id&&!d.metadata.halo)hl.addMesh(d,new BABYLON.Color3(.55,.08,.05))}}
   }}
 const ROT0=0;let dseq=0;
 // Decal projection box is deep enough to wrap curved limbs; then drop faces turned away from the
@@ -650,7 +650,7 @@ function rebuildOne(t){if(!t)return;const h=hitFromRay(t.ray);if(!h)return;const
   for(const me of meshes){const d=mkDecal('dc',me,h,w,hh,(t.rot||0)*Math.PI/180+ROT0);
     if(!d.getTotalIndices()){d.dispose();continue}d.material=matFor(t,tex);d.metadata={id:t.id};made.push(d)}
   if(!made.length)return;for(const [k,d] of [...decals.entries()])if(d.metadata?.id===t.id){hl.removeMesh(d);hov.removeMesh(d);d.dispose();decals.delete(k)}
-  made.forEach(d=>decals.set(t.id+'_e'+(++dseq),d));if(t.id===sel)selHit=h}
+  made.forEach(d=>decals.set(t.id+'_e'+(++dseq),d));if(editing&&t.id===editing.id)made.forEach(d=>hl.addMesh(d,EDIT_HL));if(t.id===sel)selHit=h}
 
 // list and editor
 const REGION=t=>t.region||'Not placed yet';
@@ -951,7 +951,8 @@ async function upload(file){
   catch(e){st.textContent='Upload failed: '+(e.message||e.code||e)}}
 // pointer: hover names, click to select or place
 let down=null;const tip=$('#tip');
-const pickAt=(e,pred)=>{const r=canvas.getBoundingClientRect();const h=scene.pick(e.clientX-r.left,e.clientY-r.top,pred);return h&&h.hit?h:null};const pickNear=(e,pred)=>{const r=canvas.getBoundingClientRect(),R=e.pointerType==='touch'?16:7;for(const [dx,dy] of [[0,0],[R,0],[-R,0],[0,R],[0,-R],[R*.7,R*.7],[-R*.7,R*.7],[R*.7,-R*.7],[-R*.7,-R*.7]]){const h=scene.pick(e.clientX-r.left+dx,e.clientY-r.top+dy,pred);if(h&&h.hit)return h}return null};let touchHover=null;const tapEl=document.createElement('div');tapEl.className='taphint';tapEl.textContent='tap to focus';tapEl.hidden=true;stage.appendChild(tapEl);function tapTouch(h){const id=h?h.pickedMesh.metadata.id:null;if(!id){touchHover=null;setHover(null);tapEl.hidden=true;if(tab==='list'&&sel){sel=null;renderList();rebuild()}return}if(touchHover&&touchHover.id===id){touchHover=null;setHover(null);tapEl.hidden=true;if(tab==='tour'){const i=tourList().findIndex(t=>t.id===id);if(i>=0)tourGo(i+1,true)}else select(id,true);return}touchHover={id,p:h.pickedPoint.clone()};setHover(id);tapEl.hidden=false}scene.onBeforeRenderObservable.add(()=>{const hv=touchHover;if(hv){const k=.2+.16*(.5+.5*Math.sin(performance.now()/160));hov.blurHorizontalSize=k;hov.blurVerticalSize=k;const W=engine.getRenderWidth(),H=engine.getRenderHeight(),p=BABYLON.Vector3.Project(hv.p,BABYLON.Matrix.Identity(),scene.getTransformMatrix(),cam.viewport.toGlobal(W,H)),cw=canvas.clientWidth/W,ch=canvas.clientHeight/H;tapEl.style.left=(p.x*cw)+'px';tapEl.style.top=(p.y*ch)+'px'}else if(hov.blurHorizontalSize!==.18){hov.blurHorizontalSize=.18;hov.blurVerticalSize=.18}});
+const pickAt=(e,pred)=>{const r=canvas.getBoundingClientRect();const h=scene.pick(e.clientX-r.left,e.clientY-r.top,pred);return h&&h.hit?h:null};const pickNear=(e,pred)=>{const r=canvas.getBoundingClientRect(),R=e.pointerType==='touch'?16:7;for(const [dx,dy] of [[0,0],[R,0],[-R,0],[0,R],[0,-R],[R*.7,R*.7],[-R*.7,R*.7],[R*.7,-R*.7],[-R*.7,-R*.7]]){const h=scene.pick(e.clientX-r.left+dx,e.clientY-r.top+dy,pred);if(h&&h.hit)return h}return null};let touchHover=null;const tapEl=document.createElement('div');tapEl.className='taphint';tapEl.textContent='tap to focus';tapEl.hidden=true;stage.appendChild(tapEl);function tourPick(id){const t=tats.find(x=>x.id===id);if(!t)return;const rep=t.grp?tourList().find(x=>x.grp===t.grp):t;const i=tourList().indexOf(rep);if(i<0)return;const cur=tourIdx===i+1;if(!cur)tourGo(i+1,true);if(t.grp&&tourAll().some(x=>x.grp===t.grp&&x.id!==rep.id)){const pick=()=>document.querySelector(`#track .tcard[data-id="${rep.id}"] .pcs [data-piece="${id}"]`)?.click();if(cur)pick();else setTimeout(pick,450)}}
+function tapTouch(h){const id=h?h.pickedMesh.metadata.id:null;if(!id){touchHover=null;setHover(null);tapEl.hidden=true;if(tab==='list'&&sel){sel=null;renderList();rebuild()}return}if(touchHover&&touchHover.id===id){touchHover=null;setHover(null);tapEl.hidden=true;if(tab==='tour')tourPick(id);else select(id,true);return}touchHover={id,p:h.pickedPoint.clone()};setHover(id);tapEl.hidden=false}scene.onBeforeRenderObservable.add(()=>{const hv=touchHover;if(hv){const k=.2+.16*(.5+.5*Math.sin(performance.now()/160));hov.blurHorizontalSize=k;hov.blurVerticalSize=k;const W=engine.getRenderWidth(),H=engine.getRenderHeight(),p=BABYLON.Vector3.Project(hv.p,BABYLON.Matrix.Identity(),scene.getTransformMatrix(),cam.viewport.toGlobal(W,H)),cw=canvas.clientWidth/W,ch=canvas.clientHeight/H;tapEl.style.left=(p.x*cw)+'px';tapEl.style.top=(p.y*ch)+'px'}else if(hov.blurHorizontalSize!==.18){hov.blurHorizontalSize=.18;hov.blurVerticalSize=.18}});
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(tween){cam.lowerRadiusLimit=tween.lim[0];cam.upperRadiusLimit=tween.lim[1]}tween=null;leaveTour()});
 canvas.addEventListener('pointermove',e=>{if(editing||e.pointerType!=='mouse'||placing||e.buttons)return;const h=pickAt(e,m=>!!m.metadata?.id);
   if(h){setHover(h.pickedMesh.metadata.id);const t=tats.find(x=>x.id===h.pickedMesh.metadata.id);const r=stage.getBoundingClientRect();tip.textContent=t?.name||'';tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.hidden=false}else{tip.hidden=true;setHover(null)}});canvas.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')setHover(null)});
@@ -959,7 +960,7 @@ canvas.addEventListener('pointerup',e=>{if(editing||!down||Math.hypot(e.clientX-
   if(placing){const h=pickAt(e,m=>meshes.includes(m));if(!h)return;const n=h.getNormal(true,true);
     const id=placing;placing=null;stage.classList.remove('placing');$('#hint').hidden=true;sel=id;
     const o=h.pickedPoint.add(n.scale(.25));patch({ray:{o:ZA(o).map(v=>+v.toFixed(4)),d:ZA(n.scale(-1)).map(v=>+v.toFixed(4))}});renderList();return}
-  const h=pickNear(e,m=>!!m.metadata?.id);if(e.pointerType==='touch'){tapTouch(h);return}if(h){const id=h.pickedMesh.metadata.id;if(tab==='tour'){const i=tourList().findIndex(t=>t.id===id);if(i>=0)tourGo(i+1,true)}else select(id,false)}else if(tab==='list'&&sel){sel=null;renderList();rebuild()}});
+  const h=pickNear(e,m=>!!m.metadata?.id);if(e.pointerType==='touch'){tapTouch(h);return}if(h){const id=h.pickedMesh.metadata.id;if(tab==='tour')tourPick(id);else select(id,false)}else if(tab==='list'&&sel){sel=null;renderList();rebuild()}});
 
 // data
 // on-body editing
@@ -972,9 +973,14 @@ const applySnap=c=>{const t=curT();if(!t)return;Object.assign(t,JSON.parse(JSON.
 let wheelT=null;
 const showVal=()=>{const t=curT();if(t){$('#eval').textContent=(+(t.w||8)).toFixed(1)+' cm';$('#rval').textContent=Math.round(((t.rot||0)%360+360)%360)+'°'}};
 const reb=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;rebuildOne(curT());showVal()})};
-function startEdit(){const t=tats.find(x=>x.id===sel);if(!t||!t.ray)return;if(tab!=='list')setTab('list');editing={id:t.id,orig:{ray:t.ray,w:t.w,rot:t.rot},hist:[snap(t)],pos:0};setTimeout(undoState);cam.detachControl();{const h=hitFromRay(t.ray);if(h){const d=Math.max(.32,(t.w||8)/100*4.2);fly(h.p.add(h.n.scale(d)),h.p.clone(),[.12,Math.max(1.6,d*1.3)])}}for(const [k,d] of [...decals]){if(d.metadata?.halo){d.dispose();decals.delete(k)}}stage.classList.add('editing');$('#etools').hidden=false;$('#tour').hidden=true;showVal()}
+function startEdit(){const t=tats.find(x=>x.id===sel);if(!t||!t.ray)return;if(tab!=='list')setTab('list');editing={id:t.id,orig:{ray:t.ray,w:t.w,rot:t.rot},hist:[snap(t)],pos:0};setTimeout(undoState);cam.detachControl();{const h=hitFromRay(t.ray);if(h){const d=Math.max(.32,(t.w||8)/100*4.2);fly(h.p.add(h.n.scale(d)),h.p.clone(),[.12,Math.max(1.6,d*1.3)])}}for(const [k,d] of [...decals]){if(d.metadata?.halo){d.dispose();decals.delete(k)}}stage.classList.add('editing');$('#etools').hidden=false;$('#tour').hidden=true;showVal();rebuild()}
 function endEdit(keep){const t=curT();if(!t)return;if(!keep)Object.assign(t,editing.orig);else if(!same(editing.orig,snap(t)))t.past=[{...editing.orig,at:Date.now()},...(t.past||[])].slice(0,3);editing=null;ptrs.clear();tatPtr.clear();g0=null;cg0=null;cam.attachControl(canvas,true);stage.classList.remove('editing');$('#etools').hidden=true;$('#tour').hidden=tab!=='tour';if(keep&&!same(editing?.orig||{},snap(t))){}rebuild();if(keep){save(t)}renderList()}
 $('#fedit-b').addEventListener('click',startEdit);
+const nudge=d=>{const t=curT();if(!t)return;const h=hitFromRay(t.ray);if(!h)return;const W=engine.getRenderWidth(),H=engine.getRenderHeight(),vp=cam.viewport.toGlobal(W,H),M=scene.getTransformMatrix(),I=BABYLON.Matrix.Identity(),q=V3.Project(h.p,I,M,vp),e=V3.Project(h.p.add(V3.Cross(cam.getDirection(V3.Forward()),V3.Up()).normalize().scale((t.w||8)/200)),I,M,vp),st=Math.max(4,Math.hypot(e.x-q.x,e.y-q.y)*.35),r=canvas.getBoundingClientRect(),sx=r.width/W,sy=r.height/H,dx=d==='left'?-1:d==='right'?1:0,dy=d==='up'?-1:d==='down'?1:0;moveTo(r.left+(q.x+dx*st)*sx,r.top+(q.y+dy*st)*sy)};
+let nudgeT=null,nudged=false;const stopNudge=()=>{if(!nudgeT)return;clearInterval(nudgeT);nudgeT=null;if(nudged){nudged=false;push()}};
+$('#etools').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-n]');if(!b||!curT())return;e.preventDefault();stopNudge();const d=b.dataset.n;nudge(d);nudged=true;nudgeT=setInterval(()=>nudge(d),140)});
+$('#etools').addEventListener('pointerup',stopNudge);$('#etools').addEventListener('pointercancel',stopNudge);$('#etools').addEventListener('pointerleave',stopNudge);
+$('#etools').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&!e.detail){nudge(b.dataset.n);push()}});
 $('#etools').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const t=curT();if(!t)return;const a=b.dataset.e;
   if(a==='rl')t.rot=((t.rot||0)-5);if(a==='rr')t.rot=((t.rot||0)+5);if(a==='sm')t.w=Math.max(2,(t.w||8)-.5);if(a==='lg')t.w=Math.min(40,(t.w||8)+.5);
   if(a==='undo'){if(editing.pos>0)applySnap(editing.hist[--editing.pos]);return}if(a==='redo'){if(editing.pos<editing.hist.length-1)applySnap(editing.hist[++editing.pos]);return}
