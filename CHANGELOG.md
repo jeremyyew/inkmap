@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.165 (2026-12-20)
+- Body wheel: the translucent band runs to the screen edge and fades out there.
+
 ## v0.164 (2026-12-20)
 - Body mesh, Geometric: lines about 50% thicker.
 
