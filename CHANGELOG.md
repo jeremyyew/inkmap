@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.125 (2026-12-20)
+- Tattoo tour: the "Tattoo tour" title and tattoo names use the inkmap gothic font (Pirata One), as in the logo.
+
 ## v0.124 (2026-12-20)
 - Body part bar: when it fades out, its background and glow go fully transparent, so only the selected body part label stays visible and nothing blocks the view.
 
