@@ -3,6 +3,10 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.142 (2026-12-20)
+- High-tech overlay: artist, studio, date and other details use the mono font again, as before v0.137. Only the tattoo name stays gothic.
+- Overlay notes are italic.
+
 ## v0.141 (2026-12-20)
 - High-tech overlay: only the tattoo name uses the gothic font. Artist, studio and other details are back in the normal font.
 
