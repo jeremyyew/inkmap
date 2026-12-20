@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v0.171 -->
+<!-- v0.172 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inkmap.io</title>
@@ -428,7 +428,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 @media(max-width:480px){header .sub{display:none}}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.171</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.172</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See-through body: topo lines plus every tattoo, front and back">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
@@ -994,11 +994,11 @@ const gesture=()=>{const [a,b]=[...ptrs.values()];return{d:Math.hypot(b.x-a.x,b.
 canvas.addEventListener('pointerdown',e=>{if(!editing)return;canvas.setPointerCapture?.(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const t=curT();
   if(ptrs.size===2){const g=gesture(),first=[...ptrs.keys()][0];if(tatPtr.has(first)){g0={...g,w:t.w||8,rot:t.rot||0};cg0=null}else{cg0={...g,r:cam.radius,al:cam.alpha};g0=null};orb=null}else if(ptrs.size===1){const r=canvas.getBoundingClientRect(),h=scene.pick(e.clientX-r.left,e.clientY-r.top,m=>meshes.includes(m));if(h&&h.hit){tatPtr.add(e.pointerId);orb=null;moveTo(e.clientX,e.clientY)}else orb={id:e.pointerId,x:e.clientX,y:e.clientY}}});
 canvas.addEventListener('pointermove',e=>{if(!editing||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const t=curT();
-  if(ptrs.size>=2&&cg0){const g=gesture();cam.radius=Math.max(cam.lowerRadiusLimit,Math.min(cam.upperRadiusLimit,cg0.r*cg0.d/Math.max(1,g.d)));cam.alpha=cg0.al-(g.ang-cg0.ang)}else if(ptrs.size>=2&&g0){const g=gesture();t.w=Math.max(2,Math.min(40,+(g0.w*g.d/Math.max(1,g0.d)).toFixed(1)));t.rot=Math.round(g0.rot+(g.ang-g0.ang)*180/Math.PI);reb()}
+  if(ptrs.size>=2&&cg0){const g=gesture();cam.radius=Math.max(cam.lowerRadiusLimit,Math.min(cam.upperRadiusLimit,cg0.r*cg0.d/Math.max(1,g.d)));cam.alpha=cg0.al-(g.ang-cg0.ang)}else if(ptrs.size>=2&&g0){const g=gesture();t.rot=Math.round(g0.rot+(g.ang-g0.ang)*180/Math.PI);reb()}
   else if(ptrs.size===1){if(orb&&orb.id===e.pointerId){cam.inertialAlphaOffset-=(e.clientX-orb.x)/cam.angularSensibilityX;cam.inertialBetaOffset-=(e.clientY-orb.y)/cam.angularSensibilityY;orb.x=e.clientX;orb.y=e.clientY}else moveTo(e.clientX,e.clientY)}});
 const upP=e=>{if(!editing||!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);tatPtr.delete(e.pointerId);const wasOrb=orb&&orb.id===e.pointerId;if(wasOrb)orb=null;if(ptrs.size<2){g0=null;cg0=null}if(!ptrs.size&&!wasOrb)setTimeout(push,30)};
 canvas.addEventListener('pointerup',upP);canvas.addEventListener('pointercancel',upP);
-canvas.addEventListener('wheel',e=>{if(!editing)return;e.preventDefault();e.stopPropagation();const t=curT();if(e.shiftKey)t.rot=Math.round((t.rot||0)+(e.deltaY>0?3:-3));else t.w=Math.max(2,Math.min(40,+((t.w||8)*(e.deltaY>0?.96:1.04)).toFixed(1)));reb();clearTimeout(wheelT);wheelT=setTimeout(push,300)},{passive:false,capture:true});
+
 // refresh: button and pull-down on the panel or header
 const doRefresh=()=>{$('#ptr').hidden=false;$('#ptr').textContent='Refreshing…';setTimeout(()=>location.reload(),150)};
 $('#refresh').addEventListener('click',doRefresh);

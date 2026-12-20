@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.172 (2026-12-20)
+- Tattoo edit mode: the scroll wheel no longer resizes or rotates the tattoo, so it zooms the camera again. Two-finger pinch no longer resizes the tattoo; it still rotates it. Size changes only through the edit panel and drag handles.
+
 ## v0.171 (2026-12-20)
 - Tattoo first tap: the red highlight now uses the tattoo's own decal in the highlight layer, so it draws where the "tap to focus" hint shows.
 
