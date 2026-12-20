@@ -1,4 +1,4 @@
-<!-- v0.104 -->
+<!-- v0.105 -->
 <title>inkmap.io</title>
 <meta name="claude:search" content="An interactive 3D human body standing on a drafting grid, with tattoos shown as decals on the skin where they sit. Pick a tattoo to fly to it, log its date, artist and studio, adjust size and angle, and plan new pieces in separate layouts. Minimal black and white studio look with gothic tattoo lettering, like a tattoo planner or body map.">
 <meta name="color-scheme" content="light">
@@ -19,7 +19,7 @@
 html,body{height:100%}
 body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 .app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr)}
-header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px max(3vw,16px,env(safe-area-inset-right,0px)) 12px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px max(3vw,16px,env(safe-area-inset-right,0px)) 12px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px)}
 h1,.ed h2,.sec{font-family:'Pirata One',Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em}
 h1{font-size:clamp(30px,3.6vw,44px);line-height:.95;margin:0;flex:1;display:flex;align-items:baseline;gap:10px}
 .sec{font-size:22px;line-height:1;margin:14px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex!important;justify-content:space-between;align-items:baseline}
@@ -53,7 +53,7 @@ h1{font-size:clamp(30px,3.6vw,44px);line-height:.95;margin:0;flex:1;display:flex
 .views button:last-child{border-right:0}
 .views button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .views button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
-aside{border-left:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);overflow:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+aside{border-left:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:blur(6px);overflow:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px))}
 .note{font:400 12px/1.5 var(--mono);color:var(--mute);margin:0 0 6px}
 .list{list-style:none;margin:0 0 16px;padding:0}
 .list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 6px;cursor:pointer;border-bottom:1px solid var(--line);border-left:2px solid transparent}
@@ -75,11 +75,11 @@ aside{border-left:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 88
 .strip button{border:1px solid var(--line);background:#e9cdb3 center/contain no-repeat;aspect-ratio:1;cursor:pointer;position:relative;padding:0}
 .strip button.none{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--plan) 30%,transparent) 6px 7px)}
 .strip button[aria-current=true]{outline:2px solid var(--red);outline-offset:1px}
-.strip span{position:absolute;left:0;right:0;bottom:0;font:500 9px var(--mono);text-transform:uppercase;background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip span{position:absolute;left:0;right:0;bottom:0;font:500 9px var(--mono);text-transform:uppercase;background:color-mix(in srgb,var(--bg) 64%,transparent);color:var(--ink);padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tour{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;z-index:2;align-items:stretch}
 .tnav{border:1px solid var(--ink);background:var(--panel);color:var(--ink);font:400 26px/1 Inter,sans-serif;cursor:pointer}
 .tnav:hover{background:var(--ink);color:var(--panel)}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px)}
 .track::-webkit-scrollbar{display:none}
 .tcard{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 12px}
 .tcard .ti{width:84px;height:84px;background:#e9cdb3 center/contain no-repeat;border:1px solid var(--line)}
@@ -93,7 +93,7 @@ aside{border-left:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 88
 .fedit{position:absolute;z-index:3;transform:translate(-50%,-100%);pointer-events:auto}
 .fedit .btn{min-height:32px;padding:6px 12px;box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
 .fedit::after{content:"";position:absolute;left:50%;bottom:-8px;width:1px;height:8px;background:var(--red)}
-.etools{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(6px);padding:8px 10px}
+.etools{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px);padding:8px 10px}
 .ehint{font:400 11px var(--mono);color:var(--mute);margin-bottom:6px}
 .erow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .erow .btn{min-height:36px;padding:6px 10px}
@@ -121,17 +121,17 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 /* v0.10 overlay layout: the 3D view fills the screen, everything else floats over it */
 .app{position:fixed;inset:0;display:block;height:auto}
 .stage{position:absolute;inset:0}
-header{position:absolute;top:0;left:0;right:0;z-index:6;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+header{position:absolute;top:0;left:0;right:0;z-index:6;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
 header::-webkit-scrollbar{display:none}
 header>*{flex:0 0 auto}
 h1{flex:1 0 auto}
 .hud{top:calc(var(--hh,64px) + 10px);right:auto}
 .views{background:color-mix(in srgb,var(--panel) 50%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}
-aside{position:absolute;z-index:5;top:calc(var(--hh,64px) + 10px);right:12px;bottom:12px;width:360px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+aside{position:absolute;z-index:5;top:calc(var(--hh,64px) + 10px);right:12px;bottom:12px;width:360px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
 .stage::after{top:calc(var(--hh,64px) + 10px);right:384px}
 .tour{left:12px;right:384px;bottom:12px;display:block}
 .track{border:0;background:none;backdrop-filter:none;gap:10px;padding:0 7%;scroll-padding:0 7%}
-.tcard{flex:0 0 86%;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
+.tcard{flex:0 0 86%;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2)}
 .tnav{position:absolute;top:0;bottom:22px;width:7%;min-width:30px;border:0;background:none;color:var(--ink);font:300 34px/1 Inter,sans-serif;z-index:2;display:grid;place-items:center;opacity:.75}
 .tnav:hover{background:none;color:var(--red);opacity:1}
 #tprev{left:0}#tnext{right:0}
@@ -139,7 +139,7 @@ aside{position:absolute;z-index:5;top:calc(var(--hh,64px) + 10px);right:12px;bot
 .dots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:all .2s}
 .dots i.on{width:18px;border-radius:3px;background:var(--red)}
 .dots span{font:400 10px var(--mono);color:var(--mute);margin-left:8px;text-transform:uppercase;letter-spacing:.06em}
-.etools{right:384px;background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.etools{right:384px;background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .grab{display:none}
 .past{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .past .btn{min-height:30px;padding:4px 8px;font-size:11px}
@@ -147,16 +147,16 @@ aside.tourmode{bottom:auto}
 header{flex-wrap:wrap!important;overflow:visible!important}
 .hud{flex-direction:column!important;align-items:stretch!important;gap:6px!important}
 .wrow{display:flex;gap:6px;align-items:center;min-width:0}
-.wheel{border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:relative}
+.wheel{border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:relative}
 .wheel button{font-size:13px!important;padding:9px 12px!important}
 .hrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;pointer-events:none}
 .hrow>*{pointer-events:auto}
 .hrow .lay{display:flex;gap:6px;align-items:center}
-.hrow .lay select{min-height:30px;font-size:11px;padding:4px 8px;background:color-mix(in srgb,var(--bg) 50%,transparent);border-color:color-mix(in srgb,var(--ink) 40%,transparent);backdrop-filter:blur(8px)}
-.chipbtn{flex:0 0 auto;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:7px 10px;cursor:pointer;white-space:nowrap;pointer-events:auto}
+.hrow .lay select{min-height:30px;font-size:11px;padding:4px 8px;background:color-mix(in srgb,var(--bg) 38%,transparent);border-color:color-mix(in srgb,var(--ink) 40%,transparent);backdrop-filter:blur(8px)}
+.chipbtn{flex:0 0 auto;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:7px 10px;cursor:pointer;white-space:nowrap;pointer-events:auto}
 .chipbtn:hover{border-color:var(--ink)}
 .chk::before{content:"\2610  ";font-size:13px}
-.chk[aria-pressed=true]{background:color-mix(in srgb,var(--bg) 50%,transparent);border-color:var(--ink)}
+.chk[aria-pressed=true]{background:color-mix(in srgb,var(--bg) 38%,transparent);border-color:var(--ink)}
 .chk[aria-pressed=true]::before{content:"\2611  ";color:var(--red)}
 #sex b{color:var(--red)}#sex span{opacity:.45}
 .tog{display:none}
@@ -199,13 +199,13 @@ header{flex-wrap:wrap!important;overflow:visible!important}
 .tcard p{-webkit-line-clamp:1!important;margin:3px 0 0!important;font-size:12px!important}
 .tnav{width:15%!important}
 /* v0.13 tour track styled like the body-part wheel: one continuous translucent bar, edge fade, no per-card boxes */
-.track{border:1px solid color-mix(in srgb,var(--ink) 40%,transparent)!important;background:color-mix(in srgb,var(--bg) 50%,transparent)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);gap:0!important}
+.track{border:1px solid color-mix(in srgb,var(--ink) 40%,transparent)!important;background:color-mix(in srgb,var(--bg) 38%,transparent)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);gap:0!important}
 .tcard{border:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .tcard.on h3{color:var(--red)}
 .tnav{color:var(--ink)!important}
 @media(max-width:760px){.grab{height:28px!important;touch-action:none}.grab::before{top:11px!important}}
 /* v0.14 tour details */
-.tcount{position:absolute;right:15%;bottom:calc(100% + 4px);font:500 11px var(--mono);letter-spacing:.06em;padding:3px 7px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tcount{position:absolute;right:15%;bottom:calc(100% + 4px);font:500 11px var(--mono);letter-spacing:.06em;padding:3px 7px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tcard h3{justify-content:flex-start!important;align-items:center!important;gap:8px!important}
 .tcard h3 .chip{font-size:9px;padding:2px 5px;flex:0 0 auto}
 .tcard .ti,.thumb,.strip button{background-color:#fff!important}
@@ -215,17 +215,17 @@ h1{text-transform:none!important}
 /* v0.19 settings popover */
 #gear{font-size:17px;padding:4px 11px;line-height:1}
 #gear[aria-expanded=true]{background:var(--ink);color:var(--bg)}
-.settings{position:absolute;z-index:8;right:12px;top:calc(var(--hh,64px) + 6px);min-width:250px;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 12px;display:grid;gap:10px}
+.settings{position:absolute;z-index:8;right:12px;top:calc(var(--hh,64px) + 6px);min-width:250px;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 12px;display:grid;gap:10px}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .srow>span{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .settings .seg button{min-height:32px;padding:6px 9px;font-size:11px}
 .hud .hrow{order:0}.hud .wrow{order:1}
-/* v0.104 layout: versions + gear on the canvas, tour and body wheel stacked at the bottom */
+/* v0.105 layout: versions + gear on the canvas, tour and body wheel stacked at the bottom */
 .hud{flex-direction:row!important}
 .hud .hrow{width:100%;flex-wrap:nowrap}
 .verwrap,.gearwrap{position:relative}
 #verbtn{display:flex;align-items:center;gap:6px;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
-.vermenu{position:absolute;left:0;top:calc(100% + 6px);z-index:9;min-width:240px;max-width:320px;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;padding:4px}
+.vermenu{position:absolute;left:0;top:calc(100% + 6px);z-index:9;min-width:240px;max-width:320px;border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;padding:4px}
 .vermenu>button{border:0;background:none;text-align:left;font:500 12px var(--mono);color:var(--ink);padding:9px 10px;cursor:pointer;text-transform:none}
 .vermenu>button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .vermenu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
@@ -234,8 +234,8 @@ h1{text-transform:none!important}
 .vchk{display:flex!important;gap:6px;align-items:center;text-transform:none!important;letter-spacing:0!important;font:400 12px Inter,sans-serif!important;color:var(--ink)!important}
 .gearwrap .settings{position:absolute;right:0;left:auto;top:calc(100% + 6px)}
 #gear{font-size:15px;padding:5px 9px}
-.vmodal{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(4px)}
-.vbox{width:min(420px,calc(100vw - 32px));border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 50%,transparent);padding:14px 16px}
+.vmodal{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(4px)}
+.vbox{width:min(420px,calc(100vw - 32px));border:1px solid var(--ink);background:color-mix(in srgb,var(--bg) 38%,transparent);padding:14px 16px}
 .vbox h2{font:400 26px/1 'Pirata One',Georgia,serif;text-transform:uppercase;margin:0 0 6px}
 .vbox ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
 .vbox li{display:flex;gap:6px;align-items:center}
@@ -250,7 +250,7 @@ h1{text-transform:none!important}
 .callout{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .callout polyline{stroke:#111;stroke-width:1.3}
 .callout circle{fill:#111;r:3.2px}
-.clabel{position:absolute;z-index:2;pointer-events:auto;width:auto;max-width:200px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 8px 6px;font:400 10.5px/1.5 var(--mono);letter-spacing:.02em}
+.clabel{position:absolute;z-index:2;pointer-events:auto;width:auto;max-width:200px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:color-mix(in srgb,var(--bg) 38%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 8px 6px;font:400 10.5px/1.5 var(--mono);letter-spacing:.02em}
 .clabel h4{font:400 22px/1 'Pirata One',Georgia,serif;text-transform:uppercase;margin:0 0 4px;display:flex;gap:8px;align-items:center}
 .clabel h4 .chip{font-size:9px;padding:2px 5px}
 .clabel .r{display:flex;gap:8px}.clabel .r b{font-weight:500;color:var(--mute);text-transform:uppercase;font-size:10px;min-width:44px;padding-top:2px}
@@ -291,7 +291,7 @@ aside:not(.tourmode) .dchev{display:none}
 .track{--tpad:21.43%}
 #dots{display:none!important}
 #recenter{align-self:flex-end;pointer-events:auto;margin-bottom:2px}
-/* v0.104 polish */
+/* v0.105 polish */
 .ttl{border:1.5px solid var(--red);padding:2px 10px 3px;color:var(--ink)}
 .wheel,.track{border:0!important}
 .wheel,.track{box-shadow:inset 0 9px 9px -9px rgba(0,0,0,.28),inset 0 -9px 9px -9px rgba(0,0,0,.28)!important}
@@ -330,7 +330,7 @@ aside.tourmode{display:none!important}
 #editbtn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .hud .hrow{display:flex;align-items:center;gap:6px}
 
-/* v0.104 */
+/* v0.105 */
 .callout{z-index:6!important}.clabel{z-index:6!important}
 #wrow .wheel{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 -webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(90deg,transparent,#000 40%);-webkit-mask-composite:source-in;
@@ -362,7 +362,7 @@ mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent),lin
 .tcard .ti{width:62px!important;height:62px!important}
 .tcard h3{font-size:14px!important}
 header #refresh{margin-left:auto;margin-right:calc(12px - max(3vw,16px))}
-#wrow .wheel{background:color-mix(in srgb,var(--bg) 50%,transparent)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;transition:background-color .6s,backdrop-filter .6s}
+#wrow .wheel{background:color-mix(in srgb,var(--bg) 38%,transparent)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;transition:background-color .6s,backdrop-filter .6s}
 #wrow .wheel.idle{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #recenter{padding:7px 8px!important;line-height:0}#recenter svg{margin:0!important;width:16px;height:16px;vertical-align:baseline!important}
 .settings,.vmenu,#vmenu,.menu,.dlg,.modal{z-index:100!important}
@@ -375,7 +375,7 @@ header #refresh{margin-left:auto;margin-right:calc(12px - max(3vw,16px))}
 .tcard{grid-template-columns:76px minmax(0,1fr)!important;gap:14px!important}
 #tnext{right:8px!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;font-size:30px!important;width:36px;height:44px;z-index:4;color:var(--ink);opacity:.8!important;width:36px!important;height:44px!important;padding:0!important}
 #wrow .wheel{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#wrow::after{display:block!important;content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 78%,transparent);box-shadow:0 0 26px 18px color-mix(in srgb,var(--bg) 65%,transparent);border-radius:2px;transition:opacity .6s;box-sizing:border-box}
+#wrow::after{display:block!important;content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 58%,transparent);box-shadow:0 0 26px 18px color-mix(in srgb,var(--bg) 49%,transparent);border-radius:2px;transition:opacity .6s;box-sizing:border-box}
 #wrow:has(.wheel.idle)::after{opacity:0}
 #wrow .wheel{position:relative;z-index:1}
 header #refresh{margin:0}#refresh.chipbtn{height:30px;width:34px;padding:0!important;font-size:19px!important;line-height:1;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
@@ -383,13 +383,13 @@ header #refresh{margin:0}#refresh.chipbtn{height:30px;width:34px;padding:0!impor
 #recenter{width:34px;padding:0!important}
 .tcount{transform:translateY(24px)!important}
 
-/* v0.104 blended boxes */
+/* v0.105 blended boxes */
 #wrow{right:0!important;width:108px!important;padding-right:12px;box-sizing:border-box}
 #wrow::before{right:12px!important}
-#wrow::after{display:block!important;content:'';position:absolute;left:-26px;right:0;top:-100vh;bottom:-100vh;z-index:0;pointer-events:none;box-shadow:none!important;border-radius:0!important;background:color-mix(in srgb,var(--bg) 58%,transparent);
+#wrow::after{display:block!important;content:'';position:absolute;left:-26px;right:0;top:-100vh;bottom:-100vh;z-index:0;pointer-events:none;box-shadow:none!important;border-radius:0!important;background:color-mix(in srgb,var(--bg) 44%,transparent);
 -webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
 .bottom .tour>div:not(.tcount){isolation:isolate}
-.bottom .tour>div:not(.tcount)::after{display:block!important;content:'';position:absolute;left:-26px;right:-26px;top:-26px;bottom:-100vh;z-index:-1;pointer-events:none;box-shadow:none!important;background:color-mix(in srgb,var(--bg) 58%,transparent);
+.bottom .tour>div:not(.tcount)::after{display:block!important;content:'';position:absolute;left:-26px;right:-26px;top:-26px;bottom:-100vh;z-index:-1;pointer-events:none;box-shadow:none!important;background:color-mix(in srgb,var(--bg) 44%,transparent);
 -webkit-mask-image:linear-gradient(180deg,transparent,#000 26px),linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);-webkit-mask-composite:source-in;
 mask-image:linear-gradient(180deg,transparent,#000 26px),linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-composite:intersect}
 #recenter,.tcount{position:relative;z-index:3}.tcount{position:absolute!important}
@@ -412,17 +412,17 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 #etools .btn.ghost{background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#etools .btn.ghost:hover{background:var(--ink)}#etools .btn.red{background:color-mix(in srgb,var(--red) 90%,transparent)}.etools .eval{background:color-mix(in srgb,var(--panel) 78%,transparent);padding:8px 6px}
 @media(min-width:761px){header{position:relative}header h1{position:static!important}h1 .ver{position:absolute!important;right:max(3vw,16px);bottom:8px;margin:0!important}}
 
-.bottom::before{content:'';position:absolute;left:0;right:0;top:-26px;bottom:-100vh;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 58%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26px);mask-image:linear-gradient(180deg,transparent,#000 26px)}
+.bottom::before{content:'';position:absolute;left:0;right:0;top:-26px;bottom:-100vh;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 44%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 26px);mask-image:linear-gradient(180deg,transparent,#000 26px)}
 .bottom .tour>div:not(.tcount)::after{display:none!important}
 @media(min-width:761px){.bottom::before{left:-12px;right:-384px}}
-#wband{position:absolute;top:-100vh;bottom:-100vh;right:0;left:-26px;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
-#wrow::after{background:color-mix(in srgb,var(--bg) 72%,transparent)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px);inset:auto!important;top:-100vh!important;bottom:-100vh!important;right:0!important;left:-26px!important;border:0!important;background-clip:border-box!important}
-#wrow .wheel button.on{background:radial-gradient(ellipse 60% 70% at 50% 50%,color-mix(in srgb,var(--bg) 92%,transparent) 35%,transparent 100%);position:relative}
+#wband{position:absolute;top:-100vh;bottom:-100vh;right:0;left:-26px;z-index:0;pointer-events:none;background:color-mix(in srgb,var(--bg) 50%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+#wrow::after{background:color-mix(in srgb,var(--bg) 54%,transparent)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px);inset:auto!important;top:-100vh!important;bottom:-100vh!important;right:0!important;left:-26px!important;border:0!important;background-clip:border-box!important}
+#wrow .wheel button.on{background:radial-gradient(ellipse 60% 70% at 50% 50%,color-mix(in srgb,var(--bg) 69%,transparent) 35%,transparent 100%);position:relative}
 #wrow .wheel button{padding-top:12px!important;padding-bottom:12px!important}
 #topo{display:none!important;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">Tattoo log and visualizer</span><span class="ver" id="ver">v0.104</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">Tattoo log and visualizer</span><span class="ver" id="ver">v0.105</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See through the body: topo lines only">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
@@ -475,7 +475,7 @@ function draw(){const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio
 let tm;draw();addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,150)})})();
 {
 const $=s=>document.querySelector(s),stage=$('#stage'),H=1.75,V3=BABYLON.Vector3;
-let dirty=new Map(),mergeUndo=null,edOpen=true,tats=[],sel=null,filter='all',placing=null,db=null,assets=null,confirmDel=false,layouts=[],layout='main',layPanel=false,layDel=false;
+let dirty=new Map(),mergeUndo=null,edOpen=true,tats=[],sel=null,filter='all',placing=null,confirmDel=false,layouts=[],layout='main',layPanel=false,layDel=false;
 try{layout=localStorage.getItem('layout')||'main'}catch(e){}
 const vis=t=>(filter==='all'||t.status===filter)&&(t.status!=='planned'||(t.layout||'main')===layout);
 const layName=id=>(layouts.find(l=>l.id===id)||{}).name||(id==='main'?'Main':'Untitled version');
@@ -583,7 +583,7 @@ async function loadBody(){try{
   j.v=warp(j.v);for(const g of j.garments||[])g.v=warp(g.v);
   for(const k of Object.keys(j.regions||{})){const r=j.regions[k],w=warp([r[0],r[1],r[2]]);j.regions[k]=[w[0],w[1],w[2],r[3]]}
   const tf={s:H/(mx[1]-mn[1]),cx:(mn[0]+mx[0])/2,my:mn[1],cz:(mn[2]+mx[2])/2};
-  const m=makeMesh('skin',j.v,j.i,skin,body,tf);meshes.push(m);if(contourMesh){contourMesh.dispose();contourMesh=null}{const cm=makeMesh('contours',j.v,j.i,null,body,tf);cm.isPickable=false;{const P=cm.getVerticesData(BABYLON.VertexBuffer.PositionKind),nv=P.length/3,I=j.i,nb=Array.from({length:nv},()=>new Set());for(let q=0;q<I.length;q+=3){const A=I[q],B=I[q+1],C=I[q+2];nb[A].add(B);nb[A].add(C);nb[B].add(A);nb[B].add(C);nb[C].add(A);nb[C].add(B)}let cur=Float32Array.from(P);for(let it=0;it<8;it++){const nx=new Float32Array(cur.length);for(let v=0;v<nv;v++){const s=nb[v];if(!s.size){nx[v*3]=cur[v*3];nx[v*3+1]=cur[v*3+1];nx[v*3+2]=cur[v*3+2];continue}let x=0,y=0,z=0;s.forEach(u=>{x+=cur[u*3];y+=cur[u*3+1];z+=cur[u*3+2]});x/=s.size;y/=s.size;z/=s.size;nx[v*3]=cur[v*3]*.4+x*.6;nx[v*3+1]=cur[v*3+1]*.4+y*.6;nx[v*3+2]=cur[v*3+2]*.4+z*.6}cur=nx}cm.setVerticesData('sp',cur,false,3)}const sm=new BABYLON.ShaderMaterial('cntr',scene,'cntr',{attributes:['position','normal','sp'],uniforms:['world','viewProjection','step','nm']});sm.setFloat('step',H/396);sm.setFloat('nm',28);sm.alphaMode=BABYLON.Engine.ALPHA_COMBINE;sm.needAlphaBlending=()=>true;sm.zOffset=-1;sm.backFaceCulling=true;cm.material=sm;contourMesh=cm;syncContour()}
+  const m=makeMesh('skin',j.v,j.i,skin,body,tf);meshes.push(m);if(contourMesh){contourMesh.dispose();contourMesh=null}{const cm=makeMesh('contours',j.v,j.i,null,body,tf);cm.isPickable=false;{const P=cm.getVerticesData(BABYLON.VertexBuffer.PositionKind),nv=P.length/3,I=j.i,nb=Array.from({length:nv},()=>new Set());for(let q=0;q<I.length;q+=3){const A=I[q],B=I[q+1],C=I[q+2];nb[A].add(B);nb[A].add(C);nb[B].add(A);nb[B].add(C);nb[C].add(A);nb[C].add(B)}let cur=Float32Array.from(P);for(let it=0;it<8;it++){const nx=new Float32Array(cur.length);for(let v=0;v<nv;v++){const s=nb[v];if(!s.size){nx[v*3]=cur[v*3];nx[v*3+1]=cur[v*3+1];nx[v*3+2]=cur[v*3+2];continue}let x=0,y=0,z=0;s.forEach(u=>{x+=cur[u*3];y+=cur[u*3+1];z+=cur[u*3+2]});x/=s.size;y/=s.size;z/=s.size;nx[v*3]=cur[v*3]*.4+x*.6;nx[v*3+1]=cur[v*3+1]*.4+y*.6;nx[v*3+2]=cur[v*3+2]*.4+z*.6}cur=nx}cm.setVerticesData('sp',cur,false,3)}const sm=new BABYLON.ShaderMaterial('cntr',scene,'cntr',{attributes:['position','normal','sp'],uniforms:['world','viewProjection','step','nm']});sm.setFloat('step',H/475);sm.setFloat('nm',28);sm.alphaMode=BABYLON.Engine.ALPHA_COMBINE;sm.needAlphaBlending=()=>true;sm.zOffset=-1;sm.backFaceCulling=true;cm.material=sm;contourMesh=cm;syncContour()}
   if(!baseDisc){const tx=new BABYLON.DynamicTexture('bd',{width:512,height:512},scene,true);tx.hasAlpha=true;const c=tx.getContext(),g=c.createRadialGradient(256,256,0,256,256,250);g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(.55,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=2.5;c.beginPath();c.arc(256,256,226,0,7);c.stroke();tx.update();const bm=new BABYLON.StandardMaterial('bdm',scene);bm.diffuseTexture=tx;bm.useAlphaFromDiffuseTexture=true;bm.disableLighting=true;bm.emissiveTexture=tx;bm.specularColor=BABYLON.Color3.Black();bm.backFaceCulling=false;baseDisc=BABYLON.MeshBuilder.CreateDisc('base',{radius:.62,tessellation:64},scene);baseDisc.rotation.x=Math.PI/2;baseDisc.position.y=.003;baseDisc.material=bm;baseDisc.isPickable=false}
   REG={};for(const [k,v] of Object.entries(j.regions||{}))REG[k]={c:new V3((v[0]-tf.cx)*tf.s,(v[1]-tf.my)*tf.s,-(v[2]-tf.cz)*tf.s),r:v[3]*tf.s};
   for(const g of j.garments||[]){const gm=makeMesh(g.name,g.v,g.i,fabric(g.s?'#ffffff':g.color),clothes,tf);gm.isPickable=false;gm.metadata={part:/briefs|band/.test(g.name)&&g.name!=='underband'?'b':'t'};
@@ -667,13 +667,22 @@ function renderEd(){
   ${t.proposed?'<div class="confirm" style="border-color:var(--ink)">Claude placed this as a draft. <div class="row"><button class="btn" id="b-keep">Keep it</button><button class="btn ghost" id="b-yes">Remove</button></div></div>':''}
   <div class="row"><button class="btn red" id="e-save" ${dirty.size?'':'disabled'}>Save</button><button class="btn ghost" id="e-x" aria-label="Discard changes" title="Discard changes" ${dirty.size?'':'disabled'}>&#10005;</button></div>
   <div class="row"><button class="btn ghost" id="b-place">${t.ray?'Move on body':'Place on body'}</button>
-  <label class="btn ghost" style="margin:0;display:inline-block" ${assets?'':'hidden'}>Upload photo<input type="file" id="f-photo" accept="image/*" hidden></label>
+  <label class="btn ghost" style="margin:0;display:inline-block" ${store.canUpload?'':'hidden'}>Upload photo<input type="file" id="f-photo" accept="image/*" hidden></label>
   <button class="btn ghost" id="b-del">Delete</button></div>
   ${(t.past||[]).length?`<label>Earlier positions</label><div class="past">${t.past.map((p,k)=>`<button class="btn ghost" data-past="${k}">${k===0?'Last':k===1?'2nd last':'3rd last'} · ${(+(p.w||8)).toFixed(1)} cm · ${Math.round(p.rot||0)}°</button>`).join('')}</div>`:''}
   <div id="up-status" class="note" style="margin-top:8px"></div>
   ${confirmDel?`<div class="confirm">Delete “${esc(t.name)}” for good? <div class="row"><button class="btn red" id="b-yes">Delete</button><button class="btn ghost" id="b-no">Keep</button></div></div>`:''}</div>`}
 
-async function save(t){if(!db)return;const {id,src,...data}=t;try{await db.doc('tattoos/'+id).set(data)}catch(e){$('#status').textContent='Could not save: '+(e.message||e.code)}}
+// data store: the app talks only to this interface (see docs/data-layer.md).
+// ClaudeStore wraps the claude.ai artifact db and assets; other backends can replace it.
+const store={on:false,canUpload:false,_db:null,_as:null,
+  async init(){if(!window.claude?.use)return;[this._db,this._as]=await Promise.all([claude.use('db'),claude.use('assets')]);this.on=!!this._db;this.canUpload=!!this._as},
+  subscribe(coll,cb,err){return this._db.collection(coll).onSnapshot(sn=>cb(sn.docs.map(d=>({id:d.id,...d.data()}))),err||(()=>{}))},
+  put(coll,id,data){return this._db.doc(coll+'/'+id).set(data)},
+  remove(coll,id){return this._db.doc(coll+'/'+id).delete().catch(()=>{})},
+  putAsset(blob,o){return this._as.upload(blob,o)},
+  assetUrl(id){return Promise.resolve('/_blob/'+id)}};
+async function save(t){if(!store.on)return;const {id,src,...data}=t;try{await store.put('tattoos',id,data)}catch(e){$('#status').textContent='Could not save: '+(e.message||e.code)}}
 const SHARED=['status','date','artist','social','studio','location','gname','gnotes'];
 const gOf=t=>t&&t.grp?tats.filter(x=>x.grp===t.grp):[t];
 const gTitle=(t,ms)=>t.gname||(ms||gOf(t)).map(m=>m.name||'Untitled').join(' + ');
@@ -702,7 +711,7 @@ $('#ed').addEventListener('input',e=>{const id=e.target.id;
   if(id==='f-rot'){$('#o-rot').textContent=e.target.value+'°';patch({rot:+e.target.value},false)}});
 $('#ed').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
   if(id==='f-gname'){patch({gname:v});renderList()}if(id==='f-gnotes')patch({gnotes:v});if(id==='f-name'){patch({name:v});renderList()}if(id==='f-region'){patch({region:v});renderList()}if(id==='f-notes')patch({notes:v});if(id==='f-date'){patch({date:v});renderList()}if(id==='f-artist'){patch({artist:v});renderList()}if(id==='f-social'){patch({social:v.trim()});renderList()}if(id==='f-loc'){patch({location:v});renderList()}if(id==='f-studio'){patch({studio:v});renderList()}
-  if(id==='l-name'){const l={id:layout,name:v||'Untitled version',created:(layouts.find(x=>x.id===layout)||{}).created||Date.now()};layouts=layouts.filter(x=>x.id!==layout).concat(l);if(db)db.doc('layouts/'+layout).set({name:l.name,created:l.created}).catch(()=>{});renderLay();renderList()}
+  if(id==='l-name'){const l={id:layout,name:v||'Untitled version',created:(layouts.find(x=>x.id===layout)||{}).created||Date.now()};layouts=layouts.filter(x=>x.id!==layout).concat(l);if(store.on)store.put('layouts',layout,{name:l.name,created:l.created}).catch(()=>{});renderLay();renderList()}
   if(id==='f-status'){patch({status:v});renderList()}if(id==='f-w'||id==='f-rot')patch({});
   if(id==='f-photo'&&e.target.files[0])upload(e.target.files[0])});
 $('#ed').addEventListener('click',e=>{const id=e.target.id;const pb=e.target.closest('[data-past]');if(pb){const t=tats.find(x=>x.id===sel);const k=+pb.dataset.past,p0=t.past[k];const cur={ray:t.ray,w:t.w,rot:t.rot,at:Date.now()};t.past=[cur,...t.past.filter((_,j)=>j!==k)].slice(0,3);t.ray=p0.ray;t.w=p0.w;t.rot=p0.rot;rebuild();save(t);renderList();return}
@@ -712,9 +721,9 @@ $('#ed').addEventListener('click',e=>{const id=e.target.id;const pb=e.target.clo
   if(id==='b-keep'){patch({proposed:false});renderList()}
   if(id==='l-close'){layPanel=false;layDel=false;renderEd()}if(id==='l-del'){layDel=true;renderEd()}if(id==='l-no'){layDel=false;renderEd()}
   if(id==='l-dup')newLayout(true);
-  if(id==='l-yes'){const gone=layout;tats.filter(x=>x.status==='planned'&&x.layout===gone).forEach(x=>{if(db)db.doc('tattoos/'+x.id).delete().catch(()=>{})});tats=tats.filter(x=>!(x.status==='planned'&&x.layout===gone));layouts=layouts.filter(l=>l.id!==gone);if(db)db.doc('layouts/'+gone).delete().catch(()=>{});setLayout('main');layPanel=false;layDel=false;renderEd()}
+  if(id==='l-yes'){const gone=layout;tats.filter(x=>x.status==='planned'&&x.layout===gone).forEach(x=>{if(store.on)store.remove('tattoos',x.id).catch(()=>{})});tats=tats.filter(x=>!(x.status==='planned'&&x.layout===gone));layouts=layouts.filter(l=>l.id!==gone);if(store.on)store.remove('layouts',gone).catch(()=>{});setLayout('main');layPanel=false;layDel=false;renderEd()}
   if(id==='b-del'){confirmDel=true;renderEd()}if(id==='b-no'){confirmDel=false;renderEd()}
-  if(id==='b-yes'){const t=sel;tats=tats.filter(x=>x.id!==t);sel=null;confirmDel=false;if(db)db.doc('tattoos/'+t).delete().catch(()=>{});renderList();rebuild()}});
+  if(id==='b-yes'){const t=sel;tats=tats.filter(x=>x.id!==t);sel=null;confirmDel=false;if(store.on)store.remove('tattoos',t).catch(()=>{});renderList();rebuild()}});
 $('#add').addEventListener('click',()=>{const t={id:'t'+Date.now().toString(36),name:'New tattoo',status:filter==='existing'?'existing':'planned',layout,region:'',notes:'',w:8,rot:0,ray:null,created:Date.now()};tats.push(t);save(t);select(t.id,false);placing=t.id;stage.classList.add('placing');$('#hint').hidden=false});
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList();rebuild()}));
 const verIds=()=>['main',...layouts.map(l=>l.id).filter(i=>i!=='main')];
@@ -726,10 +735,10 @@ function renderLay(){const ids=verIds();if(!ids.includes(layout))layout='main';$
    (verForm?`<form class="vform" id="vform"><label for="v-name">Save as</label><input type="text" id="v-name" value="${esc(nextVersionName())}"><label class="vchk"><input type="checkbox" id="v-copy" checked> Copy planned tattoos from ${esc(layName(layout))}</label><p class="note">Existing tattoos are always shared across every version.</p><div class="row"><button class="btn red" type="submit">Save</button><button class="btn ghost" type="button" id="v-cancel">Cancel</button></div></form>`:`<button role="menuitem" data-a="saveas">Save as&hellip;</button>`)+
    `<button role="menuitem" data-a="manage">Manage&hellip;</button>`}
 function renderManage(){const ids=verIds(),m=$('#vmodal');m.innerHTML=`<div class="vbox"><h2>Versions</h2><p class="note">Existing tattoos are shared by every version; each version keeps its own planned tattoos.</p><ul>${ids.map(i=>`<li><input type="text" data-rn="${esc(i)}" value="${esc(layName(i))}" aria-label="Version name">${i==='main'?'<span class="note">default</span>':`<button class="chipbtn" data-del="${esc(i)}">Delete</button>`}</li>`).join('')}</ul><div class="row"><button class="btn ghost" id="vm-add">+ Add version</button><button class="btn" id="vm-close">Done</button></div><div id="vm-confirm"></div></div>`}
-function renameVersion(id,name){const l={id,name:name||'Untitled version',created:(layouts.find(x=>x.id===id)||{}).created||Date.now()};layouts=layouts.filter(x=>x.id!==id).concat(l);if(db)db.doc('layouts/'+id).set({name:l.name,created:l.created}).catch(()=>{});renderLay()}
-function deleteVersion(gone){tats.filter(x=>x.status==='planned'&&x.layout===gone).forEach(x=>{if(db)db.doc('tattoos/'+x.id).delete().catch(()=>{})});tats=tats.filter(x=>!(x.status==='planned'&&x.layout===gone));layouts=layouts.filter(l=>l.id!==gone);if(db)db.doc('layouts/'+gone).delete().catch(()=>{});if(layout===gone)setLayout('main');else renderLay()}
+function renameVersion(id,name){const l={id,name:name||'Untitled version',created:(layouts.find(x=>x.id===id)||{}).created||Date.now()};layouts=layouts.filter(x=>x.id!==id).concat(l);if(store.on)store.put('layouts',id,{name:l.name,created:l.created}).catch(()=>{});renderLay()}
+function deleteVersion(gone){tats.filter(x=>x.status==='planned'&&x.layout===gone).forEach(x=>{if(store.on)store.remove('tattoos',x.id).catch(()=>{})});tats=tats.filter(x=>!(x.status==='planned'&&x.layout===gone));layouts=layouts.filter(l=>l.id!==gone);if(store.on)store.remove('layouts',gone).catch(()=>{});if(layout===gone)setLayout('main');else renderLay()}
 function setLayout(id){layout=id;try{localStorage.setItem('layout',id)}catch(e){}sel=null;renderLay();renderList();rebuild()}
-function newLayout(copy,name){const id='l'+Date.now().toString(36),l={id,name:name||nextVersionName(),created:Date.now()};layouts.push(l);if(db)db.doc('layouts/'+id).set({name:l.name,created:l.created}).catch(()=>{});
+function newLayout(copy,name){const id='l'+Date.now().toString(36),l={id,name:name||nextVersionName(),created:Date.now()};layouts.push(l);if(store.on)store.put('layouts',id,{name:l.name,created:l.created}).catch(()=>{});
   if(copy)tats.filter(t=>t.status==='planned'&&(t.layout||'main')===layout).forEach((t,k)=>{const n={...t,id:'t'+Date.now().toString(36)+k,layout:id};delete n.src;tats.push(n);save(n)});
   setLayout(id)}
 renderLay();
@@ -743,7 +752,7 @@ $('#vermenu').addEventListener('submit',e=>{e.preventDefault();const nm=$('#v-na
 $('#vmodal').addEventListener('change',e=>{const r=e.target.dataset.rn;if(r)renameVersion(r,e.target.value.trim())});
 $('#vmodal').addEventListener('click',e=>{const d=e.target.closest('[data-del]');
   if(e.target.id==='vm-close'||e.target===$('#vmodal')){$('#vmodal').hidden=true;return}
-  if(e.target.id==='vm-add'){const id='l'+Date.now().toString(36),l={id,name:nextVersionName(),created:Date.now()};layouts.push(l);if(db)db.doc('layouts/'+id).set({name:l.name,created:l.created}).catch(()=>{});renderLay();renderManage();return}
+  if(e.target.id==='vm-add'){const id='l'+Date.now().toString(36),l={id,name:nextVersionName(),created:Date.now()};layouts.push(l);if(store.on)store.put('layouts',id,{name:l.name,created:l.created}).catch(()=>{});renderLay();renderManage();return}
   if(d){$('#vm-confirm').innerHTML=`<div class="confirm">Delete “${esc(layName(d.dataset.del))}” and its planned tattoos? <div class="row"><button class="btn red" data-yes="${esc(d.dataset.del)}">Delete</button><button class="btn ghost" id="vm-no">Keep</button></div></div>`;return}
   const y=e.target.closest('[data-yes]');if(y){deleteVersion(y.dataset.yes);renderManage();return}
   if(e.target.id==='vm-no')$('#vm-confirm').innerHTML=''});
@@ -882,7 +891,7 @@ async function upload(file){
     const med=ch=>{const a=br.map(o=>d[o+ch]).sort((p,q)=>p-q);return a[a.length>>1]},sk=[med(0),med(1),med(2)];
     for(let o=0;o<d.length;o+=4){const dist=Math.max(sk[0]-d[o],sk[1]-d[o+1],sk[2]-d[o+2]);d[o+3]=Math.max(0,Math.min(255,(dist-25)*8))}
     x.putImageData(im,0,0);const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-    st.textContent='Uploading…';const r=await assets.upload(blob,{type:'image/png'});patch({asset:r.id,src:undefined});renderList();st.textContent='Photo added. Crop tightly around the tattoo for the cleanest result.'}
+    st.textContent='Uploading…';const r=await store.putAsset(blob,{type:'image/png'});patch({asset:r.id,src:undefined});renderList();st.textContent='Photo added. Crop tightly around the tattoo for the cleanest result.'}
   catch(e){st.textContent='Upload failed: '+(e.message||e.code||e)}}
 // pointer: hover names, click to select or place
 let down=null;const tip=$('#tip');
@@ -939,13 +948,13 @@ window.__dev={edit:startEdit,done:()=>endEdit(true),tour:i=>tourGo(i,true),tab:s
 renderList();
 (async()=>{
   if(!window.claude?.use){$('#status').textContent='Preview only: changes here are not saved.';return}
-  [db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);
-  if(!db){$('#status').textContent='Sign in to see and save your tattoos.';return}
+  await store.init();
+  if(!store.on){$('#status').textContent='Sign in to see and save your tattoos.';return}
   renderEd();
   const timer=setTimeout(()=>{$('#status').textContent='Still loading your tattoos…'},10000);
-  db.collection('layouts').onSnapshot(sn=>{layouts=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.created||0)-(b.created||0));renderLay();const f=document.activeElement;renderList(!!f&&$('#ed').contains(f))},()=>{});
-  db.collection('tattoos').onSnapshot(snap=>{clearTimeout(timer);
-    tats=snap.docs.map(d=>{const x={id:d.id,...d.data()};if(x.status==='current')x.status='existing';return x}).sort((a,b)=>(a.created||0)-(b.created||0));
+  store.subscribe('layouts',docs=>{layouts=docs.sort((a,b)=>(a.created||0)-(b.created||0));renderLay();const f=document.activeElement;renderList(!!f&&$('#ed').contains(f))},()=>{});
+  store.subscribe('tattoos',docs=>{clearTimeout(timer);
+    tats=docs.map(d=>{const x={...d};if(x.status==='current')x.status='existing';return x}).sort((a,b)=>(a.created||0)-(b.created||0));
     if(sel&&!tats.some(t=>t.id===sel))sel=null;
     const f=document.activeElement;renderList(!!f&&$('#ed').contains(f));
     if(tab==='tour'){renderTour();if(tats.length&&!window.__toured){window.__toured=1;tourGo(0,true,true)}}rebuild()},err=>{clearTimeout(timer);$('#status').textContent='Could not load tattoos: '+(err.message||err.code)});
