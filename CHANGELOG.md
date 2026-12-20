@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.138 (2026-12-20)
+- Touch tap highlight stays on: the first tap on a tattoo now shows the pulsing glow and outline with the "tap to focus" label. A phone was clearing the highlight right after the tap.
+
 ## v0.113 (2026-12-20)
 - Camera framing fits what it shows: tattoos and groups are framed from their real size and spread against the visible area (free of panels), with margin, in tour mode and when selecting a group or piece. Fixes groups spread across the body being cut off, mostly on phones.
 - Zoom-out limit while viewing a tattoo no longer pulls the camera closer than the fitted distance.
