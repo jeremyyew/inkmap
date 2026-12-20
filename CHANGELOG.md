@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.135 (2026-12-20)
+- Tattoo edit mode: a two-finger pinch resizes and rotates the tattoo only when the touch started on the tattoo. Otherwise the pinch zooms and rotates the camera. A one-finger drag still moves the tattoo only when it starts on it.
+
 ## v0.134 (2026-12-20)
 - Body wheel and tattoo tour fades run the full length of their bars, so they reach the edges with no flat section.
 
