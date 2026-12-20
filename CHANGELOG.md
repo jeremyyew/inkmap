@@ -13,9 +13,13 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
-## v0.116 (2026-12-20)
+## v0.117 (2026-12-20)
 - Briefs sit a little lower, leaving a band of bare skin between the tank top and the briefs.
 - Tank top edge pushed a few millimetres off the skin at the shoulders and neck, so it no longer shows patches over the straps.
+
+## v0.116 (2026-12-20)
+- Topo on the chest: concentric rings around the chest centre instead of the three-plane pattern.
+- UI panel backgrounds 30% more transparent again (each opacity x0.7, from v0.115).
 
 ## v0.115 (2026-12-20)
 - Body wheel bar: its translucent band fades to transparent at all four edges, not only the words.
