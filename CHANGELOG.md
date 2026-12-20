@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.164 (2026-12-20)
+- Body mesh, Geometric: lines about 50% thicker.
+
 ## v0.163 (2026-12-20)
 - Body mesh, Geometric: horizontal lines on arms and legs are evenly spaced (no more pairs), one ring set instead of two overlapping.
 
