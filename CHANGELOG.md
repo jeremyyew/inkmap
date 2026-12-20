@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.155 (2026-12-20)
+- Body grid: new "None" option hides the body lines entirely.
+
 ## v0.154 (2026-12-20)
 - Body grid, Geometric: arms and legs have denser lines (horizontal, vertical and meridian).
 
