@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v0.122 -->
+<!-- v0.123 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inkmap.io</title>
@@ -428,7 +428,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 @media(max-width:480px){header .sub{display:none}}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.122</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.123</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See-through body: topo lines plus every tattoo, front and back">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
@@ -581,7 +581,7 @@ async function loadBody(){try{
   for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;$('#load').textContent='Loading body… '+Math.min(99,Math.round(got/total*100))+'%'}
   const j=JSON.parse(await new Blob(chunks).text());
   let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(let i=0;i<j.v.length;i+=3)for(let k=0;k<3;k++){mn[k]=Math.min(mn[k],j.v[i+k]);mx[k]=Math.max(mx[k],j.v[i+k])}
-  const FIT={sh:1.04,hip:1.02,torso:1.02,head:.97,leg:.99};
+  const FIT={sh:.98,hip:1.02,torso:1.02,head:.97,leg:.99};
   const ss=(a0,a1,x)=>{const t=Math.max(0,Math.min(1,(x-a0)/(a1-a0)));return t*t*(3-2*t)};
   const warp=(V)=>{const o=new Array(V.length),h0=mn[1],H0=mx[1]-mn[1],cxx=(mn[0]+mx[0])/2;const U0=.47,U1=.87;const m1=U0*FIT.leg,m2=m1+(U1-U0)*FIT.torso;
     for(let q=0;q<V.length;q+=3){const u=(V[q+1]-h0)/H0;let u2=u<U0?u*FIT.leg:u<U1?m1+(u-U0)*FIT.torso:m2+(u-U1)*FIT.head;
@@ -918,7 +918,7 @@ $('#sex').addEventListener('click',()=>{bodyType=bodyType==='f'?'m':'f';try{loca
 
 let hollowOn=false;try{hollowOn=localStorage.getItem('hollow')==='1'}catch(e){}
 function syncHollow(){const act=hollowOn,b=$('#hollow');if(b){b.hidden=false;b.setAttribute('aria-pressed',hollowOn)}
-  window.__holo=act;glow.intensity=act?0:.4;skin.specularColor=act?BABYLON.Color3.Black():new BABYLON.Color3(.16,.13,.12);skin.emissiveColor=act?BABYLON.Color3.Black():new BABYLON.Color3(.03,.01,.006);skin.emissiveFresnelParameters.leftColor=act?BABYLON.Color3.Black():new BABYLON.Color3(.26,.09,.05);meshes.forEach(m=>m.visibility=act?.14:1);skin.disableDepthWrite=act;decalMat.forEach(m=>{m.backFaceCulling=!act;m.twoSidedLighting=act});clothes.setEnabled(!act);if(contourMesh){contourMesh.setEnabled(act||contourOn);if(contourMesh.material)contourMesh.material.backFaceCulling=!act}}
+  window.__holo=act;skin.diffuseColor=act?new BABYLON.Color3(.62,.62,.64):BABYLON.Color3.FromHexString('#c98d6b');glow.intensity=act?0:.4;skin.specularColor=act?BABYLON.Color3.Black():new BABYLON.Color3(.16,.13,.12);skin.emissiveColor=act?BABYLON.Color3.Black():new BABYLON.Color3(.03,.01,.006);skin.emissiveFresnelParameters.leftColor=act?BABYLON.Color3.Black():new BABYLON.Color3(.26,.09,.05);meshes.forEach(m=>m.visibility=act?.14:1);skin.disableDepthWrite=act;decalMat.forEach(m=>{m.backFaceCulling=!act;m.twoSidedLighting=act});clothes.setEnabled(!act);if(contourMesh){contourMesh.setEnabled(act||contourOn);if(contourMesh.material)contourMesh.material.backFaceCulling=!act}}
 $('#hollow').addEventListener('click',()=>{hollowOn=!hollowOn;try{localStorage.setItem('hollow',hollowOn?'1':'0')}catch(e){}syncHollow()});
 {let lk=null,lm=null;scene.onBeforeRenderObservable.add(()=>{if(focusKey!==lk||meshes[0]!==lm){lk=focusKey;lm=meshes[0];syncHollow()}})}
 function syncClothes(){clothes.getChildMeshes().forEach(m=>m.setEnabled(m.metadata&&m.metadata.part==='b'?dressedB:dressed));$('#clothes').setAttribute('aria-pressed',dressed);$('#clothesB').setAttribute('aria-pressed',dressedB);try{localStorage.setItem('dressed2',dressed?'1':'0');localStorage.setItem('dressedB2',dressedB?'1':'0')}catch(e){}}
