@@ -3,9 +3,12 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
-## v0.109 (2026-12-20)
+## v0.110 (2026-12-20)
 - UI panel backgrounds 30% more transparent (each panel opacity x0.7).
 - Topo contours fill the empty patches at muscle centres: where lines spread apart, half- and quarter-step lines fade in.
+
+## v0.109 (2026-12-20)
+- Tank top is now plain black (same black as the briefs).
 
 ## v0.108 (2026-12-20)
 - Tank top is now plain: one solid colour, no hem trim or shading marks.
