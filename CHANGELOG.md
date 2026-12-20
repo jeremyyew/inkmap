@@ -13,6 +13,10 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.115 (2026-12-20)
+- Body wheel bar: its translucent band fades to transparent at all four edges, not only the words.
+- Topo centres: more and finer rings (quarter-, eighth- and sixteenth-step) so the empty holes at muscle centres fill in.
+
 ## v0.110 (2026-12-20)
 - UI panel backgrounds 30% more transparent (each panel opacity x0.7).
 - Topo contours fill the empty patches at muscle centres: where lines spread apart, half- and quarter-step lines fade in.
