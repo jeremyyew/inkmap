@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.158 (2026-12-20)
+- Body grid, Geometric: dashes are longer with smaller gaps.
+
 ## v0.157 (2026-12-20)
 - Body grid, Geometric: fixes the shader error that stopped the grid from drawing at all (a reserved word was used as a function).
 
