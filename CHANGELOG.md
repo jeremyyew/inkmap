@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.150 (2026-12-20)
+- Body grid, Geometric: a regular web over the body, evenly spaced rings every 5 cm plus 40 evenly spaced vertical lines around the body, with thin lines.
+
 ## v0.149 (2026-12-20)
 - Settings: new "Body grid" dropdown. Topo (the default, unchanged) keeps the current topo lines. Geometric draws an even mesh-style grid over the body: evenly spaced rings around the body plus vertical meridian lines. The choice is remembered on this device.
 
