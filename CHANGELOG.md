@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.120 (2026-12-20)
+- Scene lights are 10 percent dimmer overall, for both normal and holo view.
+
 ## v0.119 (2026-12-20)
 - Lighting follows your view: the main and fill lights now come from the direction you look, so the side facing you is lit evenly and the crane is no longer dark. Same in normal and holo view, with no extra cost on phones.
 - Holo view: the glow layer is off, so no warm bloom sits on the see-through body.
