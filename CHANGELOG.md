@@ -13,6 +13,10 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.118 (2026-12-20)
+- Holo view: the skin's glow is removed, so the body reads as plain see-through shading with the topo lines.
+- Topo lines: about 10 percent sparser on the chest and about 5 percent denser on the rest of the body, so density is more even.
+
 ## v0.117 (2026-12-20)
 - Briefs sit a little lower, leaving a band of bare skin between the tank top and the briefs.
 - Tank top edge pushed a few millimetres off the skin at the shoulders and neck, so it no longer shows patches over the straps.
