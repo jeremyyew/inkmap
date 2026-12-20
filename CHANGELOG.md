@@ -3,6 +3,10 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.139 (2026-12-20)
+- Female top: slightly looser (about 3%), so it drapes just off the skin, with a thin inner layer for thickness.
+- Neckline and strap edges cleaned up on the female top.
+
 ## v0.138 (2026-12-20)
 - Touch tap highlight stays on: the first tap on a tattoo now shows the pulsing glow and outline with the "tap to focus" label. A phone was clearing the highlight right after the tap.
 
