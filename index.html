@@ -1,4 +1,4 @@
-<!-- v0.105 -->
+<!-- v0.106 -->
 <title>inkmap.io</title>
 <meta name="claude:search" content="An interactive 3D human body standing on a drafting grid, with tattoos shown as decals on the skin where they sit. Pick a tattoo to fly to it, log its date, artist and studio, adjust size and angle, and plan new pieces in separate layouts. Minimal black and white studio look with gothic tattoo lettering, like a tattoo planner or body map.">
 <meta name="color-scheme" content="light">
@@ -220,7 +220,7 @@ h1{text-transform:none!important}
 .srow>span{font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .settings .seg button{min-height:32px;padding:6px 9px;font-size:11px}
 .hud .hrow{order:0}.hud .wrow{order:1}
-/* v0.105 layout: versions + gear on the canvas, tour and body wheel stacked at the bottom */
+/* v0.106 layout: versions + gear on the canvas, tour and body wheel stacked at the bottom */
 .hud{flex-direction:row!important}
 .hud .hrow{width:100%;flex-wrap:nowrap}
 .verwrap,.gearwrap{position:relative}
@@ -291,7 +291,7 @@ aside:not(.tourmode) .dchev{display:none}
 .track{--tpad:21.43%}
 #dots{display:none!important}
 #recenter{align-self:flex-end;pointer-events:auto;margin-bottom:2px}
-/* v0.105 polish */
+/* v0.106 polish */
 .ttl{border:1.5px solid var(--red);padding:2px 10px 3px;color:var(--ink)}
 .wheel,.track{border:0!important}
 .wheel,.track{box-shadow:inset 0 9px 9px -9px rgba(0,0,0,.28),inset 0 -9px 9px -9px rgba(0,0,0,.28)!important}
@@ -330,7 +330,7 @@ aside.tourmode{display:none!important}
 #editbtn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .hud .hrow{display:flex;align-items:center;gap:6px}
 
-/* v0.105 */
+/* v0.106 */
 .callout{z-index:6!important}.clabel{z-index:6!important}
 #wrow .wheel{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 -webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent),linear-gradient(90deg,transparent,#000 40%);-webkit-mask-composite:source-in;
@@ -383,7 +383,7 @@ header #refresh{margin:0}#refresh.chipbtn{height:30px;width:34px;padding:0!impor
 #recenter{width:34px;padding:0!important}
 .tcount{transform:translateY(24px)!important}
 
-/* v0.105 blended boxes */
+/* v0.106 blended boxes */
 #wrow{right:0!important;width:108px!important;padding-right:12px;box-sizing:border-box}
 #wrow::before{right:12px!important}
 #wrow::after{display:block!important;content:'';position:absolute;left:-26px;right:0;top:-100vh;bottom:-100vh;z-index:0;pointer-events:none;box-shadow:none!important;border-radius:0!important;background:color-mix(in srgb,var(--bg) 44%,transparent);
@@ -422,12 +422,13 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 #topo{display:none!important;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">Tattoo log and visualizer</span><span class="ver" id="ver">v0.105</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.106</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See through the body: topo lines only">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
   <div class="settings" id="settings" hidden role="dialog" aria-label="Settings">
     <div class="srow"><span>Show</span><div class="seg" role="group" aria-label="Show"><button data-f="all" aria-pressed="true">All</button><button data-f="existing" aria-pressed="false">Existing</button><button data-f="planned" aria-pressed="false">Planned</button></div></div>
+    <div class="srow" id="datarow" hidden><span>Data</span><span style="display:flex;gap:6px"><button class="chipbtn" id="dexp">Export</button><button class="chipbtn" id="dimp">Import</button><input type="file" id="dfile" multiple accept=".json,image/*" hidden></span></div>
     <div class="srow"><span>Clothes</span><span style="display:flex;gap:6px"><button class="chipbtn chk" id="contour" aria-pressed="true">Grid</button><button class="chipbtn chk" id="clothes" aria-pressed="false">Top</button><button class="chipbtn chk" id="clothesB" aria-pressed="false">Bottom</button></span></div>
     <div class="srow"><span>Sound</span><button class="chipbtn chk" id="snd" aria-pressed="true">Tick + haptics</button></div>
     <div class="srow"><span>Body</span><button class="chipbtn" id="sex" aria-label="Switch body"></button></div>
@@ -481,7 +482,7 @@ const vis=t=>(filter==='all'||t.status===filter)&&(t.status!=='planned'||(t.layo
 const layName=id=>(layouts.find(l=>l.id===id)||{}).name||(id==='main'?'Main':'Untitled version');
 const decals=new Map(),texCache=new Map();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const imgUrl=t=>t.src||(t.asset?'/_blob/'+t.asset:null);
+const imgUrl=t=>t.src||(t.asset?store.url(t.asset):null);
 
 // Babylon scene
 const canvas=document.createElement('canvas');canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;outline:none';stage.prepend(canvas);
@@ -673,15 +674,50 @@ function renderEd(){
   <div id="up-status" class="note" style="margin-top:8px"></div>
   ${confirmDel?`<div class="confirm">Delete “${esc(t.name)}” for good? <div class="row"><button class="btn red" id="b-yes">Delete</button><button class="btn ghost" id="b-no">Keep</button></div></div>`:''}</div>`}
 
-// data store: the app talks only to this interface (see docs/data-layer.md).
-// ClaudeStore wraps the claude.ai artifact db and assets; other backends can replace it.
-const store={on:false,canUpload:false,_db:null,_as:null,
-  async init(){if(!window.claude?.use)return;[this._db,this._as]=await Promise.all([claude.use('db'),claude.use('assets')]);this.on=!!this._db;this.canUpload=!!this._as},
+// data store: the app talks only to `store` (see docs/data-layer.md).
+// claudeStore wraps the claude.ai artifact db/assets; localStore keeps data in this browser (IndexedDB) with Import/Export.
+const store={on:false,canUpload:false,local:false,url:id=>'/_blob/'+id};
+const claudeStore={_db:null,_as:null,
+  async init(){if(!window.claude?.use)return false;[this._db,this._as]=await Promise.all([claude.use('db'),claude.use('assets')]);this.on=!!this._db;this.canUpload=!!this._as;return this.on},
   subscribe(coll,cb,err){return this._db.collection(coll).onSnapshot(sn=>cb(sn.docs.map(d=>({id:d.id,...d.data()}))),err||(()=>{}))},
   put(coll,id,data){return this._db.doc(coll+'/'+id).set(data)},
   remove(coll,id){return this._db.doc(coll+'/'+id).delete().catch(()=>{})},
   putAsset(blob,o){return this._as.upload(blob,o)},
-  assetUrl(id){return Promise.resolve('/_blob/'+id)}};
+  url:id=>'/_blob/'+id};
+const localStore={on:true,canUpload:true,local:true,_idb:null,_c:{tattoos:new Map(),layouts:new Map()},_subs:{tattoos:[],layouts:[]},_urls:{},_blobs:{},
+  _req:r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+  async init(){
+    this._idb=await new Promise((ok,no)=>{const r=indexedDB.open('inkmap',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs');r.result.createObjectStore('assets')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+    const tx=this._idb.transaction(['docs','assets']),ds=tx.objectStore('docs'),as=tx.objectStore('assets');
+    const [keys,vals,akeys,avals]=await Promise.all([this._req(ds.getAllKeys()),this._req(ds.getAll()),this._req(as.getAllKeys()),this._req(as.getAll())]);
+    keys.forEach((k,i)=>{const [c,id]=k.split('/');if(this._c[c])this._c[c].set(id,vals[i])});
+    akeys.forEach((k,i)=>this._setAsset(k,avals[i]));return true},
+  _setAsset(id,blob){this._blobs[id]=blob;if(this._urls[id])URL.revokeObjectURL(this._urls[id]);this._urls[id]=URL.createObjectURL(blob)},
+  _tx(store,fn){const t=this._idb.transaction(store,'readwrite');fn(t);return new Promise((ok,no)=>{t.oncomplete=ok;t.onerror=()=>no(t.error)})},
+  _notify(c){const docs=[...this._c[c]].map(([id,d])=>({id,...d}));this._subs[c].forEach(cb=>cb(docs))},
+  subscribe(coll,cb,err){this._subs[coll].push(cb);setTimeout(()=>cb([...this._c[coll]].map(([id,d])=>({id,...d}))),0)},
+  async put(coll,id,data){this._c[coll].set(id,JSON.parse(JSON.stringify(data)));await this._tx('docs',t=>t.objectStore('docs').put(this._c[coll].get(id),coll+'/'+id));this._notify(coll)},
+  async remove(coll,id){this._c[coll].delete(id);await this._tx('docs',t=>t.objectStore('docs').delete(coll+'/'+id));this._notify(coll)},
+  async putAsset(blob){const id=[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');await this._tx('assets',t=>t.objectStore('assets').put(blob,id));this._setAsset(id,blob);return{id}},
+  url(id){return this._urls[id]||''},
+  async exportAll(){
+    const assets={};const used=new Set();for(const d of this._c.tattoos.values())if(d.asset)used.add(d.asset);
+    for(const id of used){const b=this._blobs[id];if(b)assets[id]=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)})}
+    return {format:'inkmap-data/1',exported:new Date().toISOString().slice(0,10),tattoos:Object.fromEntries(this._c.tattoos),layouts:Object.fromEntries(this._c.layouts),assets}},
+  async importFiles(files){
+    let j=null;const imgs=[];
+    for(const f of files){if(/\.json$/i.test(f.name))j=JSON.parse(await f.text());else if(/^image\//.test(f.type)||/\.(png|jpe?g|webp|gif)$/i.test(f.name))imgs.push(f)}
+    let nt=0,nl=0,na=0;
+    if(j){const T=j.tattoos||{},L=j.layouts||{};
+      for(const [id,d] of Object.entries(Array.isArray(T)?Object.fromEntries(T.map(x=>[x.id,x])):T)){const {id:_i,...rest}=d;this._c.tattoos.set(id,rest);nt++}
+      for(const [id,d] of Object.entries(Array.isArray(L)?Object.fromEntries(L.map(x=>[x.id,x])):L)){const {id:_i,...rest}=d;this._c.layouts.set(id,rest);nl++}
+      for(const [id,u] of Object.entries(j.assets||{})){const b=await (await fetch(u)).blob();this._setAsset(id,b);await this._tx('assets',t=>t.objectStore('assets').put(b,id));na++}}
+    for(const f of imgs){const id=f.name.replace(/\.[^.]+$/,'');this._setAsset(id,f);await this._tx('assets',t=>t.objectStore('assets').put(f,id));na++}
+    await this._tx('docs',t=>{const o=t.objectStore('docs');for(const c of ['tattoos','layouts'])for(const [id,d] of this._c[c])o.put(d,c+'/'+id)});
+    this._notify('layouts');this._notify('tattoos');return {nt,nl,na}}};
+store.pick=async()=>{const forceLocal=/[?&]local\b/.test(location.search)||localStorage.getItem('forceLocal')==='1';
+  const impl=(!forceLocal&&await claudeStore.init())?claudeStore:(await localStore.init(),localStore);
+  Object.assign(store,{on:impl.on,canUpload:impl.canUpload,local:!!impl.local,url:impl.url.bind(impl),subscribe:impl.subscribe.bind(impl),put:impl.put.bind(impl),remove:impl.remove.bind(impl),putAsset:impl.putAsset.bind(impl),impl});return impl};
 async function save(t){if(!store.on)return;const {id,src,...data}=t;try{await store.put('tattoos',id,data)}catch(e){$('#status').textContent='Could not save: '+(e.message||e.code)}}
 const SHARED=['status','date','artist','social','studio','location','gname','gnotes'];
 const gOf=t=>t&&t.grp?tats.filter(x=>x.grp===t.grp):[t];
@@ -947,8 +983,12 @@ setTab(tab,true);
 window.__dev={edit:startEdit,done:()=>endEdit(true),tour:i=>tourGo(i,true),tab:setTab,reg:()=>Object.fromEntries(Object.entries(REG).map(([k,v])=>[k,[v.c.x,v.c.y,v.c.z,v.r].map(x=>+x.toFixed(3))])),cam:()=>[cam.position.asArray(),cam.target.asArray()],set:a=>{tats=a.map(x=>x.status==='current'?{...x,status:'existing'}:x);renderList();if(tab==='tour'){renderTour();tourGo(0,true)}rebuild()},hit:r=>{const h=hitFromRay(r);return h&&[ZA(h.p),ZA(h.n)]},n:()=>decals.size,dv:()=>[...decals.entries()].map(([k,d])=>[k,d.getTotalVertices(),d.isVisible])};
 renderList();
 (async()=>{
-  if(!window.claude?.use){$('#status').textContent='Preview only: changes here are not saved.';return}
-  await store.init();
+    try{await store.pick()}catch(e){store.on=false;$('#status').textContent='Could not open storage: '+(e.message||e)}
+  if(store.local){$('#datarow').hidden=false;
+    $('#dexp').addEventListener('click',async()=>{const j=await store.impl.exportAll(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));a.download='inkmap-data-'+j.exported+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('#status').textContent='Exported '+Object.keys(j.tattoos).length+' tattoos.'});
+    $('#dimp').addEventListener('click',()=>$('#dfile').click());
+    $('#dfile').addEventListener('change',async e=>{try{const r=await store.impl.importFiles([...e.target.files]);$('#status').textContent='Imported '+r.nt+' tattoos, '+r.nl+' versions, '+r.na+' images.'}catch(err){$('#status').textContent='Import failed: '+(err.message||err)}e.target.value=''});
+    if(!localStore._c.tattoos.size)$('#status').textContent='No tattoos yet. Open Settings (gear) and use Import to load your data.'}
   if(!store.on){$('#status').textContent='Sign in to see and save your tattoos.';return}
   renderEd();
   const timer=setTimeout(()=>{$('#status').textContent='Still loading your tattoos…'},10000);
