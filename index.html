@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v0.111 -->
+<!-- v0.112 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inkmap.io</title>
@@ -426,10 +426,10 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 @media(max-width:480px){header .sub{display:none}}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.111</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.112</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
-  <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See through the body: topo lines only">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
+  <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See-through body: topo lines plus every tattoo, front and back">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
   <div class="settings" id="settings" hidden role="dialog" aria-label="Settings">
     <div class="srow"><span>Show</span><div class="seg" role="group" aria-label="Show"><button data-f="all" aria-pressed="true">All</button><button data-f="existing" aria-pressed="false">Existing</button><button data-f="planned" aria-pressed="false">Planned</button></div></div>
     <div class="srow" id="datarow" hidden><span>Data</span><span style="display:flex;gap:6px"><button class="chipbtn" id="dexp">Export</button><button class="chipbtn" id="dimp">Import</button><input type="file" id="dfile" multiple accept=".json,image/*" hidden></span></div>
@@ -609,7 +609,7 @@ function texFor(t){
   texCache.set(k,rec);return rec}
 const decalMat=new Map();
 function matFor(t,tex){const k=(imgUrl(t)||t.id)+(t.status==='planned'?'p':'c');if(decalMat.has(k))return decalMat.get(k);
-  const m=new BABYLON.StandardMaterial('dm'+k,scene);m.diffuseTexture=tex;m.useAlphaFromDiffuseTexture=true;m.specularColor=new BABYLON.Color3(.05,.05,.05);m.zOffset=-2;m.alpha=t.status==='planned'&&imgUrl(t)?.78:1;decalMat.set(k,m);return m}
+  const m=new BABYLON.StandardMaterial('dm'+k,scene);m.diffuseTexture=tex;m.useAlphaFromDiffuseTexture=true;m.specularColor=new BABYLON.Color3(.05,.05,.05);m.zOffset=-2;m.alpha=t.status==='planned'&&imgUrl(t)?.78:1;if(window.__holo){m.backFaceCulling=false;m.twoSidedLighting=true}decalMat.set(k,m);return m}
 function rebuild(){
   decals.forEach(d=>{hl.removeMesh(d);d.dispose()});decals.clear();selHit=null;cHit.clear();cId=null;
   if(!meshes.length)return;
@@ -914,7 +914,7 @@ $('#sex').addEventListener('click',()=>{bodyType=bodyType==='f'?'m':'f';try{loca
 
 let hollowOn=false;try{hollowOn=localStorage.getItem('hollow')==='1'}catch(e){}
 function syncHollow(){const act=hollowOn,b=$('#hollow');if(b){b.hidden=false;b.setAttribute('aria-pressed',hollowOn)}
-  const sk=meshes[0];if(sk)sk.visibility=act?0:1;clothes.setEnabled(!act);if(contourMesh)contourMesh.setEnabled(act||contourOn)}
+  window.__holo=act;meshes.forEach(m=>m.visibility=act?.14:1);skin.disableDepthWrite=act;decalMat.forEach(m=>{m.backFaceCulling=!act;m.twoSidedLighting=act});clothes.setEnabled(!act);if(contourMesh){contourMesh.setEnabled(act||contourOn);if(contourMesh.material)contourMesh.material.backFaceCulling=!act}}
 $('#hollow').addEventListener('click',()=>{hollowOn=!hollowOn;try{localStorage.setItem('hollow',hollowOn?'1':'0')}catch(e){}syncHollow()});
 {let lk=null,lm=null;scene.onBeforeRenderObservable.add(()=>{if(focusKey!==lk||meshes[0]!==lm){lk=focusKey;lm=meshes[0];syncHollow()}})}
 function syncClothes(){clothes.getChildMeshes().forEach(m=>m.setEnabled(m.metadata&&m.metadata.part==='b'?dressedB:dressed));$('#clothes').setAttribute('aria-pressed',dressed);$('#clothesB').setAttribute('aria-pressed',dressedB);try{localStorage.setItem('dressed2',dressed?'1':'0');localStorage.setItem('dressedB2',dressedB?'1':'0')}catch(e){}}
