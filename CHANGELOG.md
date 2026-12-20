@@ -1,0 +1,90 @@
+# Changelog
+
+All notable changes to inkmap. Newest first. One entry per pushed version.
+No personal data here: no tattoo records, images, artist or studio names, or placements.
+
+## Unreleased
+- GitHub Pages deploy workflow: publishes only the app files (index.html, Babylon scripts, body meshes, LICENSE).
+
+## v0.106 (2026-12-20)
+- Local store: IndexedDB persistence with JSON import and export, so the app runs outside claude.ai.
+- Subtitle added.
+
+## v0.105 (2026-12-20)
+- Store interface with ClaudeStore backend (no behaviour change).
+- Topo contour density +20%.
+- Lower UI panel opacity.
+
+## v0.104 (2026-12-20)
+- Removed the tank-top collar tube that poked up around the new head.
+- Topo contour density +20%.
+
+## v0.103 (2026-12-20)
+- Holo view is now a checkbox toggle.
+
+## v0.102 (2026-12-20)
+- Hollow toggle on the whole-body view.
+
+## v0.20 to v0.101
+Built as a claude.ai artifact before this repo existed; no detailed log. Known milestones:
+- v0.99 to v0.101: head replaced with the MakeHuman mannequin head; neck wings removed.
+- v0.74: topo dashed contour grid.
+
+## v0.19 (2026-12-14)
+- Settings gear in the top menu opens a small panel with Show (All / Current / Planned), Clothes and the Masc / Fem body switch; those controls left the header and overlay.
+- "Layouts" renamed "Versions" (version picker, Version options, + New version), at the top left with the body-part wheel and Recenter below it.
+- Tour starts on a "Whole body" card ("Swipe to start the tour"); the counter reads Start, then 1/n.
+- Name set to lowercase "inkmap.io".
+- Tattoo cutouts redone: solid, more saturated ink with clean anti-aliased edges; pinholes, specks, hairs and edge streaks removed while keeping inner detail.
+
+## v0.17 (2026-12-14)
+- Renamed to Inkmap.io, subtitle "Tattoo log and visualizer".
+- Fitted clothes with clean edges and hem trim: masc tank and high-cut briefs; fem crop top and briefs.
+
+## v0.16 (2026-12-14)
+- Highlight and Edit button only in Edit mode. Pull-to-refresh removed; Refresh button stays.
+
+## v0.15 (2026-12-14)
+- Draggable phone bottom panel that snaps to collapsed, half or tall.
+
+## v0.14 (2026-12-14)
+- Tour: single counter, status tag by the name, white thumbnails, only logged details.
+
+## v0.13 (2026-12-14)
+- Tour bar styled like the body-part wheel.
+
+## v0.12 (2026-12-14)
+- Scroll-linked tour: camera follows the swipe; card opacity follows the swipe.
+
+## v0.11 (2026-12-14)
+- Front view on load; Recenter; header wraps; Add tattoo in Edit mode; clothes checkbox; Masc / Fem switch.
+
+## v0.10 (2026-12-14)
+- Full-screen 3D with translucent overlays; body-part wheel; Tour and Edit modes; undo/redo with last three saved positions; social handle field; light mode only; faceless heads.
+
+## v0.9 (2026-12-14)
+- Warmer skin and studio lighting; flicker-free editing.
+
+## v0.8 (2026-12-14)
+- On-body editing: tap, Edit, drag, pinch/scroll, twist; fine-step edit bar.
+
+## v0.7 (2026-12-14)
+- Babylon.js engine; swivelling camera; first garments; Tour and List tabs.
+
+## v0.6 (2026-12-14)
+- Body-part focus with camera lock; female body option.
+
+## v0.5 (2026-12-14)
+- Minimalist studio redesign on a drafting grid.
+
+## v0.4 (2026-12-14)
+- First clothes toggle; version number in the app.
+
+## v0.3 (2026-12-14)
+- Realistic MakeHuman (CC0) body; tattoo log; layouts; Claude drafts.
+
+## v0.2 (2026-12-14)
+- Fixed "Could not load the body model".
+
+## v0.1 (2026-12-14)
+- First version (as "Tattoo body map"): mannequin body with tattoo decals traced from photos.
