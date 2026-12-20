@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.122 (2026-12-20)
+- Chest topo lines are about 20 percent sparser again, so the chest reads less dense than the rest of the body.
+
 ## v0.121 (2026-12-20)
 - Tattoos show a hover highlight in normal view (a thin glow and outline around the clickable area), removed when the pointer leaves.
 - Tour wheel: the default Tattoo tour option now sits exactly on the red line, on desktop and phone, from first load.
