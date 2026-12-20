@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.112 (2026-12-20)
+- Holo view is now a real see-through: the body is translucent with topo lines kept, and tattoos on the back show from the front (and the reverse).
+
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
