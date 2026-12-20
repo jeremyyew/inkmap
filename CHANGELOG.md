@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.157 (2026-12-20)
+- Body grid, Geometric: fixes the shader error that stopped the grid from drawing at all (a reserved word was used as a function).
+
 ## v0.156 (2026-12-20)
 - Body grid, Geometric: lines are thick enough to show again on the phone (they had become sub-pixel and vanished).
 
