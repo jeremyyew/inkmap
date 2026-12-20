@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.173 (2026-12-20)
+- Tattoo edit mode: the camera opens farther out around the tattoo. The body wheel and the recenter button stay visible and usable, and the tour is hidden.
+
 ## v0.172 (2026-12-20)
 - Tattoo edit mode: the scroll wheel no longer resizes or rotates the tattoo, so it zooms the camera again. Two-finger pinch no longer resizes the tattoo; it still rotates it. Size changes only through the edit panel and drag handles.
 

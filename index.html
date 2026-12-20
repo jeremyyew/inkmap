@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v0.172 -->
+<!-- v0.173 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>inkmap.io</title>
@@ -247,7 +247,7 @@ h1{text-transform:none!important}
 .bottom>*{pointer-events:auto}
 .bottom .tour{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important}
 .bottom .wrow{pointer-events:auto}
-.stage.editing .bottom{display:none}
+.stage.editing .bottom{display:flex}.stage.editing #tour{display:none!important}.stage.editing #wrow{display:flex!important}
 .tcard h3{margin:0!important}
 .tcard .ti.multi>i{background-color:transparent!important;border:0!important}.tcard .ti{background-color:transparent!important;border:0!important;filter:brightness(0);opacity:.9;-webkit-mask-image:linear-gradient(160deg,#000 45%,rgba(0,0,0,.25));mask-image:linear-gradient(160deg,#000 45%,rgba(0,0,0,.25))}
 .callout{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
@@ -428,7 +428,7 @@ h1 .ver{align-self:center!important;margin-top:0!important;margin-bottom:0!impor
 @media(max-width:480px){header .sub{display:none}}</style>
 <div class="app">
 <header>
-  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.172</span></h1>
+  <h1><span class="ttl">inkmap.io</span><span class="sub">3D tattoo log and visualizer</span><span class="ver" id="ver">v0.173</span></h1>
 </header>
 <div class="stage" id="stage"><i class="vf vf1"></i><i class="vf vf2"></i><div class="load" id="load">Loading body…</div>
   <div class="hud"><div class="hrow"><div class="verwrap"><button class="chipbtn" id="verbtn" aria-haspopup="menu" aria-expanded="false"><span id="vername">Main</span> <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="vertical-align:-1px"><circle cx="3" cy="2.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="3" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="4" r="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 4.1v3.8M9 5.6c0 2-3 2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> &#9662;</button><div class="vermenu" id="vermenu" hidden role="menu"></div></div><button class="chipbtn" id="editbtn" aria-label="Edit tattoos">Edit mode</button><button class="chipbtn chk" id="hollow" aria-pressed="false" title="See-through body: topo lines plus every tattoo, front and back">Holo view</button><span style="flex:1"></span><div class="gearwrap"><button class="chipbtn" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">&#9881;</button><button class="chipbtn" id="refresh" aria-label="Refresh" title="Refresh">&#8635;</button>
@@ -977,7 +977,7 @@ const applySnap=c=>{const t=curT();if(!t)return;Object.assign(t,JSON.parse(JSON.
 let wheelT=null;
 const showVal=()=>{const t=curT();if(t){$('#eval').textContent=(+(t.w||8)).toFixed(1)+' cm';$('#rval').textContent=Math.round(((t.rot||0)%360+360)%360)+'°'}};
 const reb=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;rebuildOne(curT());showVal()})};
-function startEdit(){const t=tats.find(x=>x.id===sel);if(!t||!t.ray)return;if(tab!=='list')setTab('list');editing={id:t.id,orig:{ray:t.ray,w:t.w,rot:t.rot},hist:[snap(t)],pos:0};setTimeout(undoState);cam.detachControl();{const h=hitFromRay(t.ray);if(h){const d=Math.max(.32,(t.w||8)/100*4.2);fly(h.p.add(h.n.scale(d)),h.p.clone(),[.12,Math.max(1.6,d*1.3)])}}for(const [k,d] of [...decals]){if(d.metadata?.halo){d.dispose();decals.delete(k)}}stage.classList.add('editing');$('#etools').hidden=false;$('#tour').hidden=true;showVal();rebuild()}
+function startEdit(){const t=tats.find(x=>x.id===sel);if(!t||!t.ray)return;if(tab!=='list')setTab('list');editing={id:t.id,orig:{ray:t.ray,w:t.w,rot:t.rot},hist:[snap(t)],pos:0};setTimeout(undoState);cam.detachControl();{const h=hitFromRay(t.ray);if(h){const d=Math.max(.32,(t.w||8)/100*4.2)*1.8;fly(h.p.add(h.n.scale(d)),h.p.clone(),[.12,Math.max(1.6,d*1.3)])}}for(const [k,d] of [...decals]){if(d.metadata?.halo){d.dispose();decals.delete(k)}}stage.classList.add('editing');$('#etools').hidden=false;$('#tour').hidden=true;showVal();rebuild()}
 function endEdit(keep){const t=curT();if(!t)return;if(!keep)Object.assign(t,editing.orig);else if(!same(editing.orig,snap(t)))t.past=[{...editing.orig,at:Date.now()},...(t.past||[])].slice(0,3);editing=null;ptrs.clear();tatPtr.clear();g0=null;cg0=null;cam.attachControl(canvas,true);stage.classList.remove('editing');$('#etools').hidden=true;$('#tour').hidden=tab!=='tour';if(keep&&!same(editing?.orig||{},snap(t))){}rebuild();if(keep){save(t)}renderList()}
 $('#fedit-b').addEventListener('click',startEdit);
 const nudge=d=>{const t=curT();if(!t)return;const h=hitFromRay(t.ray);if(!h)return;const W=engine.getRenderWidth(),H=engine.getRenderHeight(),vp=cam.viewport.toGlobal(W,H),M=scene.getTransformMatrix(),I=BABYLON.Matrix.Identity(),q=V3.Project(h.p,I,M,vp),e=V3.Project(h.p.add(V3.Cross(cam.getDirection(V3.Forward()),V3.Up()).normalize().scale((t.w||8)/200)),I,M,vp),st=Math.max(4,Math.hypot(e.x-q.x,e.y-q.y)*.35),r=canvas.getBoundingClientRect(),sx=r.width/W,sy=r.height/H,dx=d==='left'?-1:d==='right'?1:0,dy=d==='up'?-1:d==='down'?1:0;moveTo(r.left+(q.x+dx*st)*sx,r.top+(q.y+dy*st)*sy)};
