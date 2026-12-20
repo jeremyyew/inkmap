@@ -3,6 +3,11 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.148 (2026-12-20)
+- Settings panel fits the phone screen: it is capped to the screen width, its rows wrap, and the Grid, Top, Bottom and other toggles are smaller.
+- Settings and refresh buttons in the header are the same size and spaced like the other header buttons.
+- Body wheel fades out sooner after you stop touching it (about 1.2 s instead of 2.5 s).
+
 ## v0.147 (2026-12-20)
 - Tattoo highlight follows the tattoo's own outline: the tap and hover highlight is a glow and thin outline shaped like the tattoo, not a filled red box. Grouped pieces highlight together with the same shape.
 - The highlight pulses while a tap is held on a tattoo on touch.
