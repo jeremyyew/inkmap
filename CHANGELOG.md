@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.169 (2026-12-20)
+- Tattoo first tap: the tattoo itself gets a pulsing red highlight, shown with the "tap to focus" hint.
+
 ## v0.168 (2026-12-20)
 - Male body: skin above the back strap line at the neck and shoulders is hidden in the render, so it no longer shows through the tank. Skin mesh and tattoo placement are unchanged.
 
