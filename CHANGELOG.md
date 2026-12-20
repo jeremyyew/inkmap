@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.166 (2026-12-20)
+- Male tank: the front navel dimple is smoothed out of the tank, so the navel no longer shows through.
+
 ## v0.165 (2026-12-20)
 - Body wheel: the translucent band runs to the screen edge and fades out there.
 
