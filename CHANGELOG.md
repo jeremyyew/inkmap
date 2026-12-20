@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.131 (2026-12-20)
+- Body wheel: the translucent band behind it is removed (no blur, no tint), and it fades to fully transparent when the wheel is idle.
+
 ## v0.130 (2026-12-20)
 - Shadows: the floor shadow now comes from a fixed light, so the view-following light no longer casts a ghost copy of the body.
 
