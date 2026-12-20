@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.133 (2026-12-20)
+- Body wheel: only the selected body part word is touchable and scrollable. The rest of the bar passes touches and drags through to the 3D view, so that space rotates the body.
+
 ## v0.132 (2026-12-20)
 - UI panels, header, tour bar and body wheel are 30 percent more transparent again (background tints cut to 70 percent of the previous values). Text and borders are unchanged.
 
