@@ -13,6 +13,10 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.116 (2026-12-20)
+- Briefs sit a little lower, leaving a band of bare skin between the tank top and the briefs.
+- Tank top edge pushed a few millimetres off the skin at the shoulders and neck, so it no longer shows patches over the straps.
+
 ## v0.115 (2026-12-20)
 - Body wheel bar: its translucent band fades to transparent at all four edges, not only the words.
 - Topo centres: more and finer rings (quarter-, eighth- and sixteenth-step) so the empty holes at muscle centres fill in.
