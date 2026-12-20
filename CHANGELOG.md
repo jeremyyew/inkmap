@@ -3,6 +3,10 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.113 (2026-12-20)
+- Camera framing fits what it shows: tattoos and groups are framed from their real size and spread against the visible area (free of panels), with margin, in tour mode and when selecting a group or piece. Fixes groups spread across the body being cut off, mostly on phones.
+- Zoom-out limit while viewing a tattoo no longer pulls the camera closer than the fitted distance.
+
 ## v0.112 (2026-12-20)
 - Holo view is now a real see-through: the body is translucent with topo lines kept, and tattoos on the back show from the front (and the reverse).
 
