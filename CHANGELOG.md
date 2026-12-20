@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.129 (2026-12-20)
+- Tour counter and recentre button sit the same 12px distance from their edges of the tour bar, on desktop and phone, with iPhone safe areas.
+
 ## v0.128 (2026-12-20)
 - Key light is 10 percent brighter again, for both normal and holo view.
 
