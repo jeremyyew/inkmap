@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "inkmap",
+  "project_id": "772d3efa-cfad-4a2e-b2ea-86856d000860"
+}
