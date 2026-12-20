@@ -13,6 +13,9 @@ No personal data here: no tattoo records, images, artist or studio names, or pla
 ## v0.111 (2026-12-20)
 - Removed the white waistband from the briefs.
 
+## v0.130 (2026-12-20)
+- Shadows: the floor shadow now comes from a fixed light, so the view-following light no longer casts a ghost copy of the body.
+
 ## v0.129 (2026-12-20)
 - Tour counter and recentre button sit the same 12px distance from their edges of the tour bar, on desktop and phone, with iPhone safe areas.
 
