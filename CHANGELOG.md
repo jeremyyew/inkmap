@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.162 (2026-12-20)
+- Body mesh, Geometric: arm and leg lines about half as dense, for a cleaner web.
+
 ## v0.161 (2026-12-20)
 - Male tank: thicker, with an outer layer about 7 mm off the skin and a thin inner layer, so it drapes off the body.
 
