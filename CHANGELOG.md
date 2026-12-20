@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.167 (2026-12-20)
+- Tattoo detail overlay: background about 30 points more opaque, and the connector line, dot and card outline use the accent red.
+
 ## v0.166 (2026-12-20)
 - Male tank: the front navel dimple is smoothed out of the tank, so the navel no longer shows through.
 
