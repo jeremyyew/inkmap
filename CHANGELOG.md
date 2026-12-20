@@ -3,6 +3,9 @@
 All notable changes to inkmap. Newest first. One entry per pushed version.
 No personal data here: no tattoo records, images, artist or studio names, or placements.
 
+## v0.174 (2026-12-20)
+- Planned tattoos render at the same opacity as existing tattoos on the body (the planned fade is removed). The planned label and filter are unchanged.
+
 ## v0.173 (2026-12-20)
 - Tattoo edit mode: the camera opens farther out around the tattoo. The body wheel and the recenter button stay visible and usable, and the tour is hidden.
 
